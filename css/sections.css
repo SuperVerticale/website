@@ -74,11 +74,13 @@
 }
 
 @media (max-width: 768px) {
-  .hero-facts { font-size: 11px; }
-}
+  .hero-facts {
+    max-width: 100%;
+    font-size: clamp(9px, 2.7vw, 11px);
+    white-space: normal;
+  }
 
-@media (max-width: 390px) {
-  .hero-facts { font-size: 10px; }
+  .hero-facts span { white-space: nowrap; }
 }
 
 .scroll-cue {
