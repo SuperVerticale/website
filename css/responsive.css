@@ -232,18 +232,8 @@
     font-size: clamp(7rem, 12vw, 15rem);
   }
 
-  .culture-gallery {
-    grid-template-columns: 1fr .65fr 1fr;
+  .culture-feed {
     padding: 0 5vw;
-    gap: 8px;
-  }
-
-  .culture-gallery video {
-    height: 70vh;
-  }
-
-  .culture-gallery .tall {
-    height: 86vh;
   }
 
   .culture-note {

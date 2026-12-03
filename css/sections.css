@@ -1392,21 +1392,16 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 
 .culture-head h2 span { color: var(--lime); }
 
-.culture-gallery {
-  display: grid;
-  grid-template-columns: 1.25fr .75fr;
-  gap: 4px;
+.culture-feed {
+  min-width: 0;
   padding: 0 4px;
 }
 
-.culture-gallery video {
+.culture-feed feedsnap-feed {
+  display: block;
   width: 100%;
-  height: 35svh;
-  min-height: 190px;
-  object-fit: cover;
+  max-width: 100%;
 }
-
-.culture-gallery .tall { height: 58svh; }
 
 .culture-note {
   padding: 18px 22px 85px;
