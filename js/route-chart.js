@@ -423,7 +423,7 @@ export function initRouteChart() {
           class: 'route-endpoint-label',
           id: 'route-start-label',
           fill: lime,
-          'font-weight': '700',
+          'font-weight': '400',
           'text-anchor': 'middle'
         }
       );
@@ -437,7 +437,7 @@ export function initRouteChart() {
           class: 'route-endpoint-label',
           id: 'route-finish-label',
           fill: verySteep,
-          'font-weight': '700',
+          'font-weight': '400',
           'text-anchor': 'start'
         }
       );
