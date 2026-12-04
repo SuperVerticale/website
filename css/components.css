@@ -150,7 +150,7 @@
 .mobile-menu .menu-cta {
   color: var(--lime);
   font-weight: 700;
-  text-shadow: 0 0 12px rgba(204,255,0,.45);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--lime) 45%, transparent);
 }
 
 /* GENERIC VIDEO PANEL */

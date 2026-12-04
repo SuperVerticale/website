@@ -1085,11 +1085,11 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   border-radius: 1rem;
 }
 
-.route-flat { background: #937c66; }
-.route-moderate { background: #a99886; }
-.route-steep { background: var(--lime); }
-.route-very-steep { background: #e85d3f; }
-.route-downhill { background: #5ba8a0; }
+.route-flat { background: var(--slope-flat); }
+.route-moderate { background: var(--slope-moderate); }
+.route-steep { background: var(--slope-steep); }
+.route-very-steep { background: var(--slope-very-steep); }
+.route-downhill { background: var(--slope-downhill); }
 
 /* RACE MODES */
 

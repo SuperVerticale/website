@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "TT Chocolates";
+  src: url("/assets/fonts/tt-chocolates-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #342828;
   --black: #0a0a0a;
@@ -7,4 +15,11 @@
   --line: rgba(245,245,245,.16);
   --display: "TT Chocolates", "Arial Narrow", Arial, sans-serif;
   --mono: "SF Mono", "Fira Code", ui-monospace, monospace;
+
+  /* Route chart: slope categories */
+  --slope-flat: #937c66;
+  --slope-moderate: #a99886;
+  --slope-steep: var(--lime);
+  --slope-very-steep: #e85d3f;
+  --slope-downhill: #5ba8a0;
 }

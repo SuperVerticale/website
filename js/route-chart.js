@@ -1,11 +1,19 @@
 /* Interactive route + elevation profile chart, rendered from GPX-derived JSON data. */
 export function initRouteChart() {
+  // Colors come from the CI tokens in css/variables.css.
+  const rootStyle = getComputedStyle(document.documentElement);
+  const token = (name) => rootStyle.getPropertyValue(name).trim();
+  const lime = token('--lime');
+  const white = token('--white');
+  const verySteep = token('--slope-very-steep');
+  const moderate = token('--slope-moderate');
+
   const routeColors = {
-    flach: '#937c66',
-    moderat: '#a99886',
-    steil: '#ccff00',
-    'sehr steil': '#e85d3f',
-    bergab: '#5ba8a0'
+    flach: token('--slope-flat'),
+    moderat: moderate,
+    steil: lime,
+    'sehr steil': verySteep,
+    bergab: token('--slope-downhill')
   };
 
   const routeDataUrl = 'assets/route/PetzensuperVerticale-detailed.json';
@@ -376,7 +384,7 @@ export function initRouteChart() {
         startLabel.y,
         {
           class: 'route-endpoint-label',
-          fill: '#ccff00',
+          fill: lime,
           'font-weight': '700',
           'text-anchor': 'middle'
         }
@@ -389,7 +397,7 @@ export function initRouteChart() {
         finishLabel.y,
         {
           class: 'route-endpoint-label',
-          fill: '#e85d3f',
+          fill: verySteep,
           'font-weight': '700',
           'text-anchor': 'start'
         }
@@ -401,7 +409,7 @@ export function initRouteChart() {
           cy: routePoints[0].y,
           r: 7,
           fill: '#342828',
-          stroke: '#ccff00',
+          stroke: lime,
           'stroke-width': 3
         })
       );
@@ -412,7 +420,7 @@ export function initRouteChart() {
           cy: routePoints.at(-1).y,
           r: 7,
           fill: '#342828',
-          stroke: '#e85d3f',
+          stroke: verySteep,
           'stroke-width': 3
         })
       );
@@ -428,7 +436,7 @@ export function initRouteChart() {
           r: 28,
           fill: '#342828',
           'fill-opacity': '.9',
-          stroke: '#ccff00',
+          stroke: lime,
           'stroke-width': 2
         })
       );
@@ -436,7 +444,7 @@ export function initRouteChart() {
       compass.appendChild(
         routeEl('path', {
           d: 'M1060 143V107M1060 107L1052 121H1068Z',
-          fill: '#ccff00'
+          fill: lime
         })
       );
 
@@ -446,7 +454,7 @@ export function initRouteChart() {
         1060,
         92,
         {
-          fill: '#a99886',
+          fill: moderate,
           'text-anchor': 'middle',
           'font-weight': '700'
         }
@@ -514,7 +522,7 @@ export function initRouteChart() {
             y1: profilePoints[index].y,
             x2: profilePoints[index + 1].x,
             y2: profilePoints[index + 1].y,
-            stroke: '#f4efe7',
+            stroke: white,
             class: 'profile-segment'
           })
         );
@@ -808,7 +816,7 @@ export function initRouteChart() {
         75,
         100,
         {
-          fill: '#e85d3f'
+          fill: verySteep
         }
       );
     });
