@@ -1696,27 +1696,9 @@ body.legal-page .legal-title {
   border-top: 1px solid var(--line);
 }
 
-.contact-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
+.contact .contact-button {
   min-height: 44px;
-  margin-top: 16px;
-  padding: 14px 18px;
-  border: 1px solid var(--lime);
-  color: var(--lime);
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  transition: background .2s ease, color .2s ease;
-}
-
-.contact-button:hover,
-.contact-button:focus-visible {
-  background: var(--lime);
-  color: var(--black);
+  margin-top: var(--eyebrow-gap, 20px);
 }
 
 .contact-address {
