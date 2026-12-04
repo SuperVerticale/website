@@ -12,7 +12,7 @@ Static website for **superverticale.com** (trail running event "Super Verticale"
 | `mystery.html` + `js/mystery.js` + `css/mystery.css` | Public landing page with newsletter signup |
 | `confirmed.html` | Landing page after double-opt-in confirmation (Brevo redirects here) |
 | `test/index.html` + `js/preview-gate.js` | Password-gated preview of the full site at `/test/` (iframe) |
-| `event.html`, `dashboard.html` | Password-gated (hash in `js/event.js` / in the file) |
+| `dashboard.html` | Password-gated (hash in the file) |
 | `js/route-chart.js`, `assets/route/` | Interactive route + elevation profile (workflow: `ROUTE_WORKFLOW.md`) |
 | `legal-notice.html` | Legal notice |
 
