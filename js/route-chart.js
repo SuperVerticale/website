@@ -43,7 +43,7 @@ export function initRouteChart() {
 
   routeChart.setAttribute('viewBox', `0 0 1200 ${routeViewBoxHeight}`);
   if (isMobile) {
-    profileChart.setAttribute('viewBox', '0 640 1200 600');
+    profileChart.setAttribute('viewBox', '0 640 1200 560');
   }
 
   const routeBox = {
@@ -507,7 +507,7 @@ export function initRouteChart() {
 
       addRouteText(
         profileLayer,
-        'ELEVATION PROFILE & GRADIENT',
+        'ELEVATION PROFILE',
         75,
         isMobile ? 680 : 430,
         {

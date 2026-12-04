@@ -1063,15 +1063,26 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   font-size: .95rem;
 }
 
+/* One legend for map and profile, above both cards. */
 .route-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 4px;
+  gap: .5rem 1.25rem;
   padding-left: 0;
   color: var(--gray);
   font-family: var(--display);
-  font-size: .75rem;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.route-legend b {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.route-legend em {
+  font-style: normal;
 }
 
 .route-legend span {
