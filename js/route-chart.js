@@ -392,7 +392,7 @@ export function initRouteChart() {
 
       addRouteText(
         routeLayer,
-        'FINISH / 1707 M',
+        'FINISH / 1.707 M',
         finishLabel.x,
         finishLabel.y,
         {

@@ -56,7 +56,7 @@
   max-width: 430px;
   margin-top: 24px;
   color: var(--lime);
-  font-size: 15px;
+  font-size: var(--fs-md);
   line-height: 1.05;
   font-weight: 800;
   text-transform: uppercase;
@@ -65,7 +65,7 @@
 .hero-facts {
   margin-top: 14px;
   color: var(--white);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 800;
   line-height: 1.5;
   letter-spacing: 0;
@@ -76,7 +76,7 @@
 @media (max-width: 768px) {
   .hero-facts {
     max-width: 100%;
-    font-size: clamp(9px, 2.7vw, 11px);
+    font-size: clamp(var(--fs-2xs), 2.9vw, var(--fs-xs));
     white-space: normal;
   }
 
@@ -94,14 +94,14 @@
   gap: 8px;
   color: var(--lime);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: var(--fs-2xs);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .scroll-cue::after {
   content: "↓";
-  font-size: 18px;
+  font-size: var(--fs-lg);
   line-height: 1;
   letter-spacing: 0;
 }
@@ -135,7 +135,7 @@
   margin: 0 auto 14px;
   color: var(--gray);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: var(--fs-2xs);
   line-height: 1;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -388,7 +388,7 @@
   background: transparent;
   color: var(--gray);
   font: inherit;
-  font-size: 24px;
+  font-size: var(--fs-xl);
   font-weight: 300;
   line-height: 1;
   opacity: .78;
@@ -407,7 +407,7 @@
 }
 
 .concept-display-arrow:focus-visible {
-  outline: 1px solid var(--lime);
+  outline: var(--focus-ring);
   outline-offset: 5px;
 }
 
@@ -455,7 +455,7 @@
   margin: 0;
   max-width: 460px;
   color: var(--gray);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.45;
   font-weight: 600;
   letter-spacing: .02em;
@@ -515,7 +515,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   margin-top: 14px;
   max-width: 540px;
   color: var(--gray);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.34;
   font-weight: 600;
   letter-spacing: .02em;
@@ -551,7 +551,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   cursor: pointer;
   text-transform: uppercase;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-2xs);
   line-height: 1.1;
   letter-spacing: 1.4px;
   transition: color .2s ease, opacity .2s ease;
@@ -589,7 +589,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .concept-horizontal-nav-item:focus-visible {
-  outline: 1px solid var(--lime);
+  outline: var(--focus-ring);
   outline-offset: 6px;
 }
 
@@ -623,7 +623,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   background: transparent;
   color: color-mix(in srgb, var(--gray) 85%, var(--white) 15%);
   font-family: var(--mono);
-  font-size: clamp(10px, .75vw, 12px);
+  font-size: clamp(var(--fs-2xs), .75vw, var(--fs-xs));
   line-height: 1.15;
   letter-spacing: 1.4px;
   text-transform: uppercase;
@@ -664,13 +664,13 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .concept-selector-item:focus-visible {
-  outline: 1px solid var(--lime);
+  outline: var(--focus-ring);
   outline-offset: 6px;
 }
 
 .concept-horizontal-nav-item:focus-visible,
 .concept-selector-item:focus-visible {
-  outline: 1px solid var(--lime);
+  outline: var(--focus-ring);
   outline-offset: 6px;
 }
 
@@ -689,7 +689,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   }
 
   .concept-display-arrow {
-    font-size: 22px;
+    font-size: var(--fs-xl);
   }
 
   .concept-display-title {
@@ -810,7 +810,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   background: transparent;
   color: var(--gray);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   line-height: 1.55;
   text-transform: uppercase;
   text-align: right;
@@ -818,7 +818,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .event-note-toggle:focus-visible {
-  outline: 1px solid var(--lime);
+  outline: var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -863,7 +863,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   bottom: 0;
   padding-left: .35rem;
   font-family: var(--display);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   line-height: 1;
 }
 
@@ -943,7 +943,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 .route-copy {
   max-width: 520px;
   color: var(--gray);
-  font-size: 15px;
+  font-size: var(--fs-md);
   line-height: 1.35;
 }
 
@@ -991,7 +991,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 
 .route-interactive .section-label {
   fill: var(--gray);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -1278,14 +1278,14 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 
 .data-fact-value {
   color: var(--white);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
 .data-fact-label {
   color: var(--gray);
-  font-size: 9px;
+  font-size: var(--fs-2xs);
   line-height: 1.3;
 }
 
@@ -1302,21 +1302,21 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   background: transparent;
   color: var(--gray);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-2xs);
   line-height: 1.4;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .data-toggle:focus-visible {
-  outline: 1px solid var(--lime);
+  outline: var(--focus-ring);
   outline-offset: 4px;
 }
 
 .data-toggle-indicator {
   color: var(--lime);
   font-family: var(--display);
-  font-size: 15px;
+  font-size: var(--fs-md);
   line-height: 1;
 }
 
@@ -1353,7 +1353,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-2xs);
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -1365,7 +1365,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 .data-row-full { grid-template-columns: 1fr; }
 .data-row-full dt { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .data-row-text dd {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.7;
   letter-spacing: .3px;
   text-transform: none;
@@ -1409,7 +1409,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   padding: 18px 22px 85px;
   color: var(--gray);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: var(--fs-2xs);
   line-height: 1.5;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -1459,14 +1459,14 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 .summit-copy {
   max-width: 450px;
   margin-top: 25px;
-  font-size: 15px;
+  font-size: var(--fs-md);
   line-height: 1.2;
 }
 
 .summit-payoff {
   margin-top: 30px;
   color: var(--lime);
-  font-size: 19px;
+  font-size: var(--fs-lg);
   line-height: 1;
   font-weight: 900;
   text-transform: uppercase;
@@ -1517,7 +1517,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   border: 1px solid var(--line-strong);
   color: var(--white);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-2xs);
 }
 
 .newsletter button {
@@ -1537,7 +1537,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   border-top: 1px solid var(--line);
   color: var(--gray);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: var(--fs-2xs);
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
@@ -1579,7 +1579,7 @@ body.legal-page .legal-title {
   max-width: 560px;
   margin-top: 28px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 1.5px;

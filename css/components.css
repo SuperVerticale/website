@@ -1,7 +1,7 @@
 .eyebrow {
   color: var(--lime);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-2xs);
   line-height: 1;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -10,7 +10,7 @@
 .micro {
   color: var(--gray);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: var(--fs-2xs);
   line-height: 1.55;
   letter-spacing: 1.4px;
   text-transform: uppercase;
@@ -44,12 +44,10 @@
   justify-content: center;
   border-radius: 999px;
   background: transparent;
-  border: 1px solid rgba(245, 245, 245, .22);
-  box-shadow:
-    0 4px 18px rgba(0,0,0,.18),
-    inset 0 1px 0 rgba(255,255,255,.10);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   pointer-events: auto;
   overflow: hidden;
 }
@@ -74,7 +72,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(245,245,245,.22);
+  border: var(--glass-border);
   border-radius: 999px;
   background: transparent;
   color: var(--white);
@@ -84,11 +82,9 @@
   line-height: 1;
   cursor: pointer;
   padding: 0;
-  box-shadow:
-    0 4px 18px rgba(0,0,0,.18),
-    inset 0 1px 0 rgba(255,255,255,.10);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   pointer-events: auto;
   transition:
     background .2s ease,
@@ -115,13 +111,11 @@
   display: none;
   padding: 24px;
   background: transparent;
-  border: 1px solid rgba(245,245,245,.22);
+  border: var(--glass-border);
   border-radius: 22px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow:
-    0 4px 18px rgba(0,0,0,.18),
-    inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .mobile-menu.is-open {
@@ -137,7 +131,7 @@
 .mobile-menu a {
   color: var(--white);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
@@ -188,7 +182,7 @@
   background: var(--lime);
   color: var(--black);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;

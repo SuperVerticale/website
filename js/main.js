@@ -86,17 +86,17 @@ const conceptContentMap = {
   vertical: {
     icon: 'assets/logos/icons/Icon_Vertical.svg',
     title: 'VERTICAL',
-    description: 'WE START AT THE BOTTOM. WE FINISH AT THE TOP. One direction: straight up. no shortcuts.'
+    description: 'We start at the bottom. We finish at the top. One direction: straight up. No shortcuts.'
   },
   experience: {
     icon: 'assets/logos/icons/Icon_RaceModes.svg',
     title: 'RACE MODES',
-    description: 'We crown NOT ONLY THE FASTEST. Race to the top. Take on extra challenges. Find your own way to win.'
+    description: 'We crown not only the fastest. Race to the top. Take on extra challenges. Find your own way to win.'
   },
   curated: {
     icon: 'assets/logos/icons/Icon_Summit.svg',
     title: 'SUMMIT',
-    description: 'WE STAY FOR MORE, the race is only part of our day. Stay above the clouds, Refuel. Have drinks and Celebrate.'
+    description: 'We stay for more. The race is only part of our day. Stay above the clouds. Refuel. Have drinks and celebrate.'
   },
   community: {
     icon: 'assets/logos/icons/Icon_Platform.svg',
@@ -118,17 +118,17 @@ if (conceptHorizontal) {
     vertical: {
       src: 'assets/logos/icons/Icon_Vertical.svg',
       title: 'VERTICAL',
-      description: 'WE START AT THE BOTTOM. WE FINISH AT THE TOP. One direction: straight up. no shortcuts.'
+      description: 'We start at the bottom. We finish at the top. One direction: straight up. No shortcuts.'
     },
     experience: {
       src: 'assets/logos/icons/Icon_RaceModes.svg',
       title: 'RACE MODES',
-      description: 'We crown NOT ONLY THE FASTEST. Race to the top. Take on extra challenges. Find your own way to win.'
+      description: 'We crown not only the fastest. Race to the top. Take on extra challenges. Find your own way to win.'
     },
     curated: {
       src: 'assets/logos/icons/Icon_Summit.svg',
       title: 'SUMMIT',
-      description: 'WE STAY FOR MORE, the race is only part of our day. Stay above the clouds, Refuel. Have drinks and Celebrate.'
+      description: 'We stay for more. The race is only part of our day. Stay above the clouds. Refuel. Have drinks and celebrate.'
     },
     community: {
       src: 'assets/logos/icons/Icon_Platform.svg',

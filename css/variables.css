@@ -6,6 +6,23 @@
   font-display: swap;
 }
 
+/* JetBrains Mono, SIL Open Font License 1.1 (assets/fonts/OFL-JetBrainsMono.txt) */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono-700.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #342828;
   --black: #0a0a0a;
@@ -17,7 +34,24 @@
   --muted: rgba(245,245,245,.68);
   --error: #ffb8a9;
   --display: "TT Chocolates", "Arial Narrow", Arial, sans-serif;
-  --mono: "SF Mono", "Fira Code", ui-monospace, monospace;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Type scale (non-display sizes; headlines use fluid clamp() in sections.css) */
+  --fs-2xs: 11px;  /* micro labels, eyebrows, footer – minimum size */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;   /* body copy, inputs (>=16px prevents iOS zoom) */
+  --fs-lg: 18px;
+  --fs-xl: 24px;
+
+  /* Glass surfaces (header, menu) */
+  --glass-border: 1px solid rgba(245,245,245,.22);
+  --glass-shadow: 0 4px 18px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.10);
+  --glass-blur: blur(14px);
+
+  /* Focus */
+  --focus-ring: 2px solid var(--lime);
+  --focus-offset: 4px;
 
   /* Route chart: slope categories */
   --slope-flat: #937c66;

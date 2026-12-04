@@ -26,6 +26,11 @@ body::after {
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
 .page { overflow: clip; }
 
 /* iOS SAFE AREA / DYNAMIC ISLAND */

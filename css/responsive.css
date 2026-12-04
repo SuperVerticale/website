@@ -41,7 +41,7 @@
     max-width: 900px;
   }
 
-  .hero-sub { font-size: 18px; }
+  .hero-sub { font-size: var(--fs-lg); }
 
   .statement {
     min-height: 66vh;
@@ -120,7 +120,7 @@
   }
 
   .event-note-toggle {
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   /* ROUTE */
@@ -142,7 +142,7 @@
   }
 
   .route-copy {
-    font-size: 17px;
+    font-size: var(--fs-md);
   }
 
   .route-interactive {
@@ -203,11 +203,11 @@
   }
 
   .data-fact-value {
-    font-size: 16px;
+    font-size: var(--fs-md);
   }
 
   .data-fact-label {
-    font-size: 10px;
+    font-size: var(--fs-2xs);
   }
 
   .data-grid {
@@ -217,7 +217,7 @@
   .data-row {
     grid-template-columns: 180px 1fr;
     padding: 18px 0;
-    font-size: 11px;
+    font-size: var(--fs-2xs);
   }
 
   .culture {
@@ -249,9 +249,9 @@
     font-size: clamp(7rem, 13vw, 16rem);
   }
 
-  .summit-copy { font-size: 18px; }
+  .summit-copy { font-size: var(--fs-lg); }
 
-  .summit-payoff { font-size: 24px; }
+  .summit-payoff { font-size: var(--fs-xl); }
 
   .final {
     padding: 130px 7vw 50px;
@@ -262,7 +262,7 @@
   }
 
   .final-meta {
-    font-size: 10px;
+    font-size: var(--fs-2xs);
   }
 
   .footer {
@@ -347,11 +347,11 @@
   }
 
   .data-fact-value {
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .data-fact-label {
-    font-size: 9px;
+    font-size: var(--fs-2xs);
   }
 
   .data-details {
@@ -362,7 +362,7 @@
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     gap: 12px;
     padding: 14px 0;
-    font-size: 9px;
+    font-size: var(--fs-2xs);
     letter-spacing: .4px;
     overflow-wrap: anywhere;
   }
@@ -372,7 +372,7 @@
   }
 
   .route-facts {
-    font-size: 10px;
+    font-size: var(--fs-2xs);
   }
 
   .route-facts-row {
@@ -389,7 +389,7 @@
   }
 
   .route-copy {
-    font-size: 14px;
+    font-size: var(--fs-sm);
   }
 
   .route-interactive {
@@ -411,20 +411,20 @@
   }
 
   .route-interactive text {
-    font-size: 16px;
+    font-size: var(--fs-md);
   }
 
   .route-interactive .axis-label {
-    font-size: 16px;
+    font-size: var(--fs-md);
   }
 
   .route-interactive .section-label {
-    font-size: 16px;
+    font-size: var(--fs-md);
     letter-spacing: 1px;
   }
 
   .route-interactive .route-endpoint-label {
-    font-size: 18px;
+    font-size: var(--fs-lg);
   }
 
   .route-interactive .route-base {
@@ -447,7 +447,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .75rem .5rem;
-    font-size: 10px;
+    font-size: var(--fs-2xs);
   }
 
   .route-legend span {
