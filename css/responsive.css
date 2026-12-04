@@ -159,6 +159,10 @@
     padding: 12px 18px 16px;
   }
 
+  .route-legend {
+    font-size: .8rem;
+    gap: 1.5rem;
+  }
 
   .race-modes {
     padding: 102px 7vw 108px;
@@ -441,32 +445,20 @@
     max-width: min(14rem, calc(100vw - 16px));
   }
 
-  /* Phone: one compact row, percentages only. */
   .route-legend {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: .5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem .5rem;
     font-size: var(--fs-2xs);
-    letter-spacing: 0;
   }
 
   .route-legend span {
     min-width: 0;
     gap: .3rem;
-    white-space: nowrap;
-  }
-
-  .route-legend em {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
   }
 
   .route-swatch {
-    width: .9rem;
+    width: 1.4rem;
     height: .2rem;
   }
 }
