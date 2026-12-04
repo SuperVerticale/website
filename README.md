@@ -19,11 +19,11 @@ Danach `http://localhost:8000/` öffnen. Nicht per Doppelklick öffnen, da Root-
 | `test/index.html` | Passwort-Gate für die Vorschau unter `/test/` |
 | `event.html` | Event-Seite mit Route (passwortgeschützt) |
 | `dashboard.html` | Privates Dashboard (passwortgeschützt) |
-| `alternative/` | Alternative Variante der Startseite |
 | `css/` | Stylesheets; `mystery.css` gehört zur Mystery-Seite und zum Gate |
 | `js/` | Skripte; `site-config.js` ist die zentrale Konfiguration |
 | `assets/` | Schriften, Logos, Bilder, Videos, Routen-Daten |
-| `backup/` | Frühere Stände |
+
+Alte Seiten und Assets liegen nicht im Repo, sondern in der Git-Historie (Tag `archive/pre-cleanup-2026-12-04`).
 
 ## Launch-Modus
 

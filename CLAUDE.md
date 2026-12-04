@@ -15,7 +15,10 @@ Static website for **superverticale.com** (trail running event "Super Verticale"
 | `event.html`, `dashboard.html` | Password-gated (hash in `js/event.js` / in the file) |
 | `js/route-chart.js`, `assets/route/` | Interactive route + elevation profile (workflow: `ROUTE_WORKFLOW.md`) |
 | `legal-notice.html` | Legal notice |
-| `alternative/`, `backup/`, `canva_code.html` | Old variants/snapshots – don't edit, don't link, don't delete |
+
+## Old versions
+
+No archive folders in the repo: everything here is served publicly by GitHub Pages. Old pages and assets live in git history (tag `archive/pre-cleanup-2026-12-04`). Delete unused files instead of parking them in a folder.
 
 ## Design principles
 
