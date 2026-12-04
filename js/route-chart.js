@@ -43,7 +43,7 @@ export function initRouteChart() {
 
   routeChart.setAttribute('viewBox', `0 0 1200 ${routeViewBoxHeight}`);
   if (isMobile) {
-    profileChart.setAttribute('viewBox', '0 640 1200 600');
+    profileChart.setAttribute('viewBox', '0 690 1200 510');
   }
 
   const routeBox = {
@@ -407,16 +407,6 @@ export function initRouteChart() {
         y: finishPoint.y + 6
       };
 
-      addRouteText(
-        routeLayer,
-        'ROUTE',
-        75,
-        8,
-        {
-          class: 'section-label',
-          'dominant-baseline': 'hanging'
-        }
-      );
 
       addRouteText(
         routeLayer,
@@ -505,15 +495,6 @@ export function initRouteChart() {
 
       routeLayer.appendChild(compass);
 
-      addRouteText(
-        profileLayer,
-        'ELEVATION PROFILE & GRADIENT',
-        75,
-        isMobile ? 680 : 430,
-        {
-          class: 'section-label'
-        }
-      );
 
       const elevationLabelX = profileBox.left - 14;
       const distanceLabelY = isMobile ? 1170 : 730;
@@ -565,6 +546,29 @@ export function initRouteChart() {
           class: 'profile-segment'
         })
       );
+
+      // Resting marker that hints at the interactive tooltip; removed on first use.
+      const hintIndex = indexAtKm(3.2);
+      const hintPoint = profilePoints[hintIndex];
+      const hint = routeEl('g', { class: 'profile-hint', 'aria-hidden': 'true' });
+      hint.append(
+        routeEl('line', {
+          x1: hintPoint.x,
+          y1: profileBox.top,
+          x2: hintPoint.x,
+          y2: profileBox.bottom,
+          class: 'profile-hint-line'
+        }),
+        routeEl('circle', { cx: hintPoint.x, cy: hintPoint.y, r: 22, class: 'profile-hint-pulse' }),
+        routeEl('circle', { cx: hintPoint.x, cy: hintPoint.y, r: 9, class: 'profile-hint-dot' })
+      );
+      profileLayer.appendChild(hint);
+
+      const routePanel = routeChart.closest('.route-panel');
+      const markExplored = () => {
+        hint.remove();
+        routePanel?.classList.add('is-explored');
+      };
 
       const totalKm = data.stats.distanceKm;
       const kmTicks = isMobile ? [0, 5] : [0, 2, 4, 6, 8];
@@ -752,6 +756,7 @@ export function initRouteChart() {
       };
 
       const hover = (event, source) => {
+        markExplored();
         if (event.pointerType !== 'touch') {
           touchTooltipPinned = false;
         }
