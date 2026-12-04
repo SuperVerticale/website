@@ -259,6 +259,7 @@
 }
 
 .statement h2 {
+  margin-top: var(--eyebrow-gap);
   max-width: 1050px;
   font-size: clamp(3.6rem, 12vw, 10rem);
   line-height: .8;
@@ -342,7 +343,7 @@
 }
 
 .concept-head {
-  padding: 0 0 clamp(32px, 4vw, 72px);
+  padding: 0 0 var(--eyebrow-gap);
 }
 
 .concept-heading {
@@ -900,7 +901,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   display: flex;
   flex-direction: column;
   gap: .4rem;
-  margin-top: 22px;
+  margin-top: var(--eyebrow-gap);
   color: var(--gray);
   font-family: var(--display);
   font-size: .75rem;
@@ -1107,7 +1108,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .race-modes-head {
-  margin: 24px 0 52px;
+  margin: var(--eyebrow-gap) 0 52px;
 }
 
 .race-modes-head h2 {
@@ -1238,7 +1239,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .work h2 {
-  margin-top: 20px;
+  margin-top: var(--eyebrow-gap);
   color: var(--white);
   font-size: clamp(4rem, 17vw, 11rem);
   line-height: .75;
@@ -1384,7 +1385,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .culture-head h2 {
-  margin-top: 24px;
+  margin-top: var(--eyebrow-gap);
   font-size: clamp(4rem, 16vw, 11rem);
   line-height: .76;
   letter-spacing: -.07em;
@@ -1445,7 +1446,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .summit h2 {
-  margin-top: 20px;
+  margin-top: var(--eyebrow-gap);
   color: var(--white);
   font-size: clamp(4rem, 17vw, 10rem);
   line-height: .75;
@@ -1480,7 +1481,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .final h2 {
-  margin-top: 20px;
+  margin-top: var(--eyebrow-gap);
   font-size: clamp(4.2rem, 18vw, 12rem);
   line-height: .74;
   letter-spacing: -.075em;
@@ -1506,7 +1507,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 
 .newsletter-form {
   display: flex;
-  margin-top: 16px;
+  margin-top: var(--eyebrow-gap);
 }
 
 .newsletter input {

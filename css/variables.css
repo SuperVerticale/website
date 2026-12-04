@@ -49,6 +49,10 @@
   --glass-shadow: 0 4px 18px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.10);
   --glass-blur: blur(14px);
 
+  /* Layout rhythm */
+  --eyebrow-gap: clamp(20px, 1.8vw, 28px);  /* eyebrow → next block, every section */
+  --header-offset: 82px;                    /* fixed header + breathing room, for anchor jumps */
+
   /* Focus */
   --focus-ring: 2px solid var(--lime);
   --focus-offset: 4px;
