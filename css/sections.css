@@ -980,7 +980,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
   width: 100%;
   height: auto;
   overflow: visible;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -1024,7 +1024,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 }
 
 .route-interactive .profile-fill {
-  opacity: .82;
+  stroke: none;
 }
 
 .route-interactive .hover-line {

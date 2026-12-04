@@ -282,10 +282,10 @@
             </svg>
 
             <div class="route-legend" aria-label="Slope legend">
-              <span><i class="route-swatch route-flat"></i><b>0–5%</b> FLAT</span>
-              <span><i class="route-swatch route-moderate"></i><b>5–10%</b> MODERATE</span>
-              <span><i class="route-swatch route-steep"></i><b>10–15%</b> STEEP</span>
-              <span><i class="route-swatch route-very-steep"></i><b>&gt;15%</b> VERY STEEP</span>
+              <span><i class="route-swatch route-flat"></i><b>&lt;7 %</b> EASIER</span>
+              <span><i class="route-swatch route-moderate"></i><b>7–9 %</b> MODERATE</span>
+              <span><i class="route-swatch route-steep"></i><b>9–11,5 %</b> STEEP</span>
+              <span><i class="route-swatch route-very-steep"></i><b>&gt;11,5 %</b> VERY STEEP</span>
             </div>
           </div>
         </div>
@@ -556,7 +556,7 @@
     </footer>
   </div>
 
-  <div class="route-tooltip" id="route-tooltip" role="status"></div>
+  <div class="route-tooltip" id="route-tooltip" aria-hidden="true"></div>
 
   <script type="module" src="js/main.js"></script>
 </body>
