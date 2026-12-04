@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#171512">
+  <title>Super Verticale</title>
+  <script src="/js/site-config.js"></script>
+  <link rel="stylesheet" href="/css/mystery.css">
+</head>
+<body>
+  <main class="mystery-page">
+    <section class="mystery-content" aria-label="Get first access">
+      <img class="mystery-logo" src="/assets/logos/SuperVerticale.svg" alt="Super Verticale">
+      <p class="mystery-tagline">A different kind of trail run</p>
+      <form class="signup-form" novalidate>
+        <label class="visually-hidden" for="signup-email">Email address</label>
+        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="YOUR EMAIL ADDRESS" required>
+        <button type="submit">GET FIRST ACCESS <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="signup-status" role="status" aria-live="polite"></p>
+    </section>
+    <a class="preview-link" href="/test/" aria-label="Preview" tabindex="-1"></a>
+  </main>
+  <script src="/js/mystery.js" defer></script>
+</body>
+</html>
