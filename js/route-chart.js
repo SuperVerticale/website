@@ -41,7 +41,11 @@ export function initRouteChart() {
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
   const routeViewBoxHeight = isMobile ? 660 : 410;
 
-  routeChart.setAttribute('viewBox', `0 0 1200 ${routeViewBoxHeight}`);
+  // On phones the route gets a margin above and below for the endpoint labels.
+  routeChart.setAttribute(
+    'viewBox',
+    isMobile ? `0 -110 1200 ${routeViewBoxHeight + 220}` : `0 0 1200 ${routeViewBoxHeight}`
+  );
   if (isMobile) {
     profileChart.setAttribute('viewBox', '0 690 1200 510');
   }
@@ -250,11 +254,11 @@ export function initRouteChart() {
 
     document
       .querySelector('#route-hover-icon')
-      .setAttribute('x', routePoint.x - 15);
+      .setAttribute('x', routePoint.x - 19);
 
     document
       .querySelector('#route-hover-icon')
-      .setAttribute('y', routePoint.y - 15);
+      .setAttribute('y', routePoint.y - 19);
 
     document
       .querySelector('#profile-hover-icon')
@@ -493,7 +497,10 @@ export function initRouteChart() {
         }
       );
 
-      routeLayer.appendChild(compass);
+      // The compass only crowds the narrow phone layout.
+      if (!isMobile) {
+        routeLayer.appendChild(compass);
+      }
 
 
       const elevationLabelX = profileBox.left - 14;
@@ -611,8 +618,17 @@ export function initRouteChart() {
 
         const finish = document.querySelector('#route-finish-label');
         finish.setAttribute('x', finishLabel.x);
+        finish.setAttribute('y', finishLabel.y);
         finish.setAttribute('text-anchor', 'start');
-        if (finish.getBBox().x + finish.getBBox().width > 1190) {
+        if (isMobile) {
+          // Above the finish point, in the free margin.
+          finish.setAttribute('x', finishPoint.x);
+          finish.setAttribute('y', finishPoint.y - 34);
+          finish.setAttribute('text-anchor', 'middle');
+          const fbox = finish.getBBox();
+          const fshift = Math.max(10 - fbox.x, Math.min(0, 1190 - (fbox.x + fbox.width)));
+          finish.setAttribute('x', finishPoint.x + fshift);
+        } else if (finish.getBBox().x + finish.getBBox().width > 1190) {
           finish.setAttribute('x', finishPoint.x - 24);
           finish.setAttribute('text-anchor', 'end');
         }
@@ -626,7 +642,8 @@ export function initRouteChart() {
         // On narrow screens the big label would sit on the route: put it under the start point.
         if (isMobile) {
           start.setAttribute('x', startPoint.x);
-          start.setAttribute('y', startPoint.y + box.height + 6);
+          start.setAttribute('text-anchor', 'middle');
+          start.setAttribute('y', startPoint.y + box.height + 22);
           box = start.getBBox();
         }
 
@@ -680,10 +697,10 @@ export function initRouteChart() {
         {
           id: 'route-hover-icon',
           href: 'assets/logos/sv_mini_ohne_text-neon.svg',
-          x: routePoints[0].x - 15,
-          y: routePoints[0].y - 15,
-          width: 30,
-          height: 30,
+          x: routePoints[0].x - 19,
+          y: routePoints[0].y - 19,
+          width: 38,
+          height: 38,
           class: 'hover-icon'
         }
       );
@@ -756,7 +773,10 @@ export function initRouteChart() {
       };
 
       const hover = (event, source) => {
-        markExplored();
+        // A finger that only scrolls past the chart should not hide the hint.
+        if (event.pointerType !== 'touch') {
+          markExplored();
+        }
         if (event.pointerType !== 'touch') {
           touchTooltipPinned = false;
         }
@@ -842,6 +862,7 @@ export function initRouteChart() {
             hover(event, 'route');
             touchTooltipPinned = true;
             activeTouchPointerId = null;
+            markExplored();
           }
 
           routeInteraction.releasePointerCapture?.(
@@ -889,6 +910,7 @@ export function initRouteChart() {
             hover(event, 'profile');
             touchTooltipPinned = true;
             activeTouchPointerId = null;
+            markExplored();
           }
 
           profileInteraction.releasePointerCapture?.(
