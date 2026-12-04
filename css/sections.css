@@ -1649,3 +1649,68 @@ body.legal-page .legal-title {
     margin-top: 28px;
   }
 }
+
+/* NEWSLETTER STATES + CONTACT */
+
+.newsletter-form input {
+  font-size: 16px; /* >= 16px prevents iOS zoom on focus */
+  letter-spacing: .5px;
+}
+
+.newsletter-form input::placeholder {
+  color: var(--gray);
+  opacity: 1;
+}
+
+.newsletter-form input:focus {
+  border-color: var(--lime);
+  outline: 0;
+}
+
+.newsletter-form button {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.newsletter-form button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.newsletter-status {
+  min-height: 1.5em;
+  margin-top: 12px;
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.newsletter-status[data-state="success"] { color: var(--lime); }
+.newsletter-status[data-state="error"] { color: #ffb8a9; }
+
+.contact {
+  max-width: 560px;
+  margin-top: 56px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.contact .contact-button {
+  min-height: 44px;
+  margin-top: var(--eyebrow-gap, 20px);
+}
+
+.contact-address {
+  margin-top: 12px;
+  text-transform: none;
+}
+
+/* Keep browser autofill (Safari/Chrome yellow) from overriding the dark field */
+.newsletter-form input:-webkit-autofill,
+.newsletter-form input:-webkit-autofill:hover,
+.newsletter-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--white);
+  caret-color: var(--white);
+  transition: background-color 9999s ease-out 0s;
+}
