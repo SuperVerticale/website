@@ -1,6 +1,6 @@
 # Route-Workflow
 
-Diese Anleitung beschreibt den Ablauf von einer neuen GPX-Datei bis zur interaktiven Route auf der Event-Seite.
+Diese Anleitung beschreibt den Ablauf von einer neuen GPX-Datei bis zur interaktiven Routen-Datei in `assets/route/`. Die Route auf der Hauptseite (`index.html`, Abschnitt Route) wird von `js/route-chart.js` gezeichnet.
 
 ## 1. GPX ablegen
 
@@ -122,28 +122,9 @@ transform: 'rotate(513 1060 125)'
 
 Die vorhandenen Hover-Funktionen können unverändert bleiben. Route und Höhenprofil greifen auf denselben `index` zu. Dadurch sind Kilometer, kumulierter Höhengewinn und Steigung synchron.
 
-## 5. Event-Seite anpassen
+## 5. Titel anpassen
 
-In `event.html` die Bildquelle der interaktiven Darstellung ersetzen:
-
-```html
-<iframe
-  class="interactive-route"
-  src="assets/route/<EventName>-interactive.html"
-  title="Interactive GPS route and elevation profile">
-</iframe>
-```
-
-Danach die vier Kennzahlen aktualisieren:
-
-```html
-Distance
-Elevation gain
-Start elevation
-Finish elevation
-```
-
-Auch Eventname, Ort und Browser-Titel in `event.html` anpassen.
+Die interaktive Datei ist eigenständig. Darin den Browser-Titel (`<title>`) auf den neuen Eventnamen setzen. Distanz und Höhenmeter liest sie aus `data.stats` der JSON-Datei.
 
 ## 6. Lokalen Test starten
 
@@ -154,7 +135,7 @@ python3 -m http.server 8000
 Dann öffnen:
 
 ```text
-http://localhost:8000/event.html
+http://localhost:8000/assets/route/<EventName>-interactive.html
 ```
 
 Nicht per Doppelklick öffnen: `fetch()` der JSON-Datei funktioniert zuverlässig nur über HTTP.
