@@ -19,6 +19,8 @@ export function initRouteChart() {
     { max: Infinity, color: verySteep }
   ];
   const SLOPE_WINDOW_KM = 0.2;
+  // Size of the runner icon that follows the pointer, in SVG units.
+  const HOVER_ICON = 48;
   const slopeClass = (slope) =>
     slopeClasses.findIndex((entry) => slope < entry.max);
 
@@ -254,19 +256,19 @@ export function initRouteChart() {
 
     document
       .querySelector('#route-hover-icon')
-      .setAttribute('x', routePoint.x - 19);
+      .setAttribute('x', routePoint.x - HOVER_ICON / 2);
 
     document
       .querySelector('#route-hover-icon')
-      .setAttribute('y', routePoint.y - 19);
+      .setAttribute('y', routePoint.y - HOVER_ICON / 2);
 
     document
       .querySelector('#profile-hover-icon')
-      .setAttribute('x', profilePoint.x - 12);
+      .setAttribute('x', profilePoint.x - HOVER_ICON / 2);
 
     document
       .querySelector('#profile-hover-icon')
-      .setAttribute('y', profilePoint.y - 12);
+      .setAttribute('y', profilePoint.y - HOVER_ICON / 2);
 
     routeTooltip.innerHTML =
       `<strong>${routeFormatDecimal(point.distanceKm, 1)} km · ${routeFormatInteger(point.elevationM)} m</strong>` +
@@ -566,8 +568,15 @@ export function initRouteChart() {
           y2: profileBox.bottom,
           class: 'profile-hint-line'
         }),
-        routeEl('circle', { cx: hintPoint.x, cy: hintPoint.y, r: 22, class: 'profile-hint-pulse' }),
-        routeEl('circle', { cx: hintPoint.x, cy: hintPoint.y, r: 9, class: 'profile-hint-dot' })
+        routeEl('circle', { cx: hintPoint.x, cy: hintPoint.y, r: 30, class: 'profile-hint-pulse' }),
+        routeEl('image', {
+          href: 'assets/logos/sv_mini_ohne_text-neon.svg',
+          x: hintPoint.x - HOVER_ICON / 2,
+          y: hintPoint.y - HOVER_ICON / 2,
+          width: HOVER_ICON,
+          height: HOVER_ICON,
+          class: 'profile-hint-icon'
+        })
       );
       profileLayer.appendChild(hint);
 
@@ -697,10 +706,10 @@ export function initRouteChart() {
         {
           id: 'route-hover-icon',
           href: 'assets/logos/sv_mini_ohne_text-neon.svg',
-          x: routePoints[0].x - 19,
-          y: routePoints[0].y - 19,
-          width: 38,
-          height: 38,
+          x: routePoints[0].x - HOVER_ICON / 2,
+          y: routePoints[0].y - HOVER_ICON / 2,
+          width: HOVER_ICON,
+          height: HOVER_ICON,
           class: 'hover-icon'
         }
       );
@@ -710,10 +719,10 @@ export function initRouteChart() {
         {
           id: 'profile-hover-icon',
           href: 'assets/logos/sv_mini_ohne_text-neon.svg',
-          x: profilePoints[0].x - 12,
-          y: profilePoints[0].y - 12,
-          width: 24,
-          height: 24,
+          x: profilePoints[0].x - HOVER_ICON / 2,
+          y: profilePoints[0].y - HOVER_ICON / 2,
+          width: HOVER_ICON,
+          height: HOVER_ICON,
           class: 'hover-icon'
         }
       );
