@@ -13,6 +13,9 @@
   --lime: #e0f131;
   --gray: #9a9290;
   --line: rgba(245,245,245,.16);
+  --line-strong: rgba(245,245,245,.36);
+  --muted: rgba(245,245,245,.68);
+  --error: #ffb8a9;
   --display: "TT Chocolates", "Arial Narrow", Arial, sans-serif;
   --mono: "SF Mono", "Fira Code", ui-monospace, monospace;
 
