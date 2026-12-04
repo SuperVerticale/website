@@ -1723,3 +1723,12 @@ body.legal-page .legal-title {
   margin-top: 12px;
   text-transform: none;
 }
+
+/* Keep browser autofill (Safari/Chrome yellow) from overriding the dark field */
+.newsletter-form input:-webkit-autofill,
+.newsletter-form input:-webkit-autofill:hover,
+.newsletter-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--white);
+  caret-color: var(--white);
+  transition: background-color 9999s ease-out 0s;
+}
