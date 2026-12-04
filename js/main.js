@@ -186,6 +186,7 @@ if (conceptSelector) {
   const nextButton = conceptSelector.querySelector('[aria-label="Next concept"]');
   const activeIcon = conceptSelector.querySelector('.concept-display-icon');
   let activeConceptKey = 'vertical';
+  let changeTimeout;
 
   const moveConcept = (direction) => {
     const currentIndex = conceptKeys.indexOf(activeConceptKey);
@@ -199,8 +200,9 @@ if (conceptSelector) {
     if (!content) return;
 
     activeConceptKey = key;
+    window.clearTimeout(changeTimeout);
     display.classList.add('is-changing');
-    window.setTimeout(() => {
+    changeTimeout = window.setTimeout(() => {
       displayIcon.src = content.icon;
       displayIcon.alt = content.title;
       displayTitle.textContent = content.title;
