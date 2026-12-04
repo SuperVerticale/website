@@ -1,5 +1,6 @@
 import { initNavigation } from './navigation.js';
 import { initRouteChart } from './route-chart.js';
+import { initNewsletter } from './newsletter.js';
 
 initNavigation();
 initRouteChart();
@@ -268,6 +269,4 @@ if (conceptSelector) {
   setActiveConcept('vertical');
 }
 
-document.querySelector('.newsletter-form').addEventListener('submit', function (event) {
-  event.preventDefault();
-});
+initNewsletter(document.querySelector('.newsletter-form'));

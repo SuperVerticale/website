@@ -539,11 +539,21 @@
         </a>
 
         <div class="newsletter">
-          <div class="eyebrow">Get on the list</div>
-          <form class="newsletter-form">
-            <input type="email" placeholder="deine@email.com" aria-label="Email">
-            <button type="submit">→</button>
+          <div class="eyebrow" id="newsletter-title">Get on the list</div>
+          <form class="newsletter-form" aria-labelledby="newsletter-title" novalidate>
+            <label class="visually-hidden" for="newsletter-email">Email address</label>
+            <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="YOUR EMAIL ADDRESS" required>
+            <button type="submit" aria-label="Sign up for updates"><span aria-hidden="true">→</span></button>
           </form>
+          <p class="newsletter-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="contact">
+          <div class="eyebrow">Questions?</div>
+          <a class="contact-button" href="mailto:run@superverticale.com?subject=Super%20Verticale">
+            Contact us <span aria-hidden="true">→</span>
+          </a>
+          <p class="contact-address micro">run@superverticale.com</p>
         </div>
 
       </section>
@@ -551,7 +561,7 @@
 
     <footer class="footer">
       <span>© 2027 Super Verticale by Capra</span>
-      <span><a href="https://www.instagram.com/superverticale" target="_blank" rel="noopener noreferrer" >Instagram</a>· <a href="legal-notice.html">Legal Notice</a></span>
+      <span><a href="https://www.instagram.com/superverticale" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="mailto:run@superverticale.com">Contact</a> · <a href="legal-notice.html">Legal Notice</a></span>
     </footer>
   </div>
 
