@@ -1714,3 +1714,53 @@ body.legal-page .legal-title {
   caret-color: var(--white);
   transition: background-color 9999s ease-out 0s;
 }
+
+/* PRIVACY POLICY */
+
+.privacy-updated {
+  margin-top: 28px;
+}
+
+.privacy section {
+  max-width: 720px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.privacy section h2 {
+  margin-top: 0;
+  color: var(--lime);
+}
+
+.privacy-copy {
+  margin-top: 14px;
+  color: var(--white);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.55;
+}
+
+.privacy-copy p + p {
+  margin-top: 12px;
+}
+
+.privacy-copy a,
+.newsletter-consent a {
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.privacy-copy a:hover,
+.newsletter-consent a:hover {
+  color: var(--lime);
+}
+
+.newsletter-consent {
+  margin-top: 4px;
+  text-transform: none;
+}
+
+/* Legal pages: header has no glass background, so let it scroll away instead of overlapping the text */
+body.legal-page .site-header {
+  position: absolute;
+}
