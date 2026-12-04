@@ -25,6 +25,7 @@ No archive folders in the repo: everything here is served publicly by GitHub Pag
 - **Always the same CI:** use only the tokens in `css/variables.css` (colors `--bg`, `--lime`, …; fonts `--display` = TT Chocolates, `--mono`). Add new tokens there instead of hard-coding values. Match the look of existing sections.
 - **Mobile first, but fluid:** must look good on every device (phone, tablet, desktop). Prefer fluid sizing (`clamp()`, `min()`, flex/grid) over fixed pixels; respect iOS safe areas. Check every change at narrow and wide viewports.
 - Section styles live in `css/sections.css`, breakpoints in `css/responsive.css`.
+- **Performance:** background videos get `muted loop playsinline` plus `data-autoplay-video` (playback handled by `js/media.js`: plays only while visible, respects reduced motion). Only the hero video autoplays; videos further down use `preload="none"` and load one screen ahead. No audio tracks in background videos. Keep SVGs lean: remove clipped/hidden layers from Illustrator/PowerPoint exports.
 
 ## External services
 

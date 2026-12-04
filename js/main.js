@@ -1,9 +1,11 @@
 import { initNavigation } from './navigation.js';
 import { initRouteChart } from './route-chart.js';
 import { initNewsletter } from './newsletter.js';
+import { initVideos } from './media.js';
 
 initNavigation();
 initRouteChart();
+initVideos();
 
 const raceModeTriggers = [...document.querySelectorAll('.race-mode-trigger')];
 
