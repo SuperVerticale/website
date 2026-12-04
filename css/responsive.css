@@ -151,18 +151,6 @@
     padding-bottom: 20px;
   }
 
-  .route-visual-card {
-    padding: 14px 18px 16px;
-  }
-
-  .elevation-card {
-    padding: 12px 18px 16px;
-  }
-
-  .route-legend {
-    font-size: .8rem;
-    gap: 1.5rem;
-  }
 
   .race-modes {
     padding: 102px 7vw 108px;
@@ -399,14 +387,46 @@
     overflow: visible;
   }
 
-  .route-visual-card,
-  .elevation-card {
-    padding: 10px 12px 14px;
-    border-radius: 12px;
+  .route-panel {
+    gap: 24px;
+    padding: 24px 16px 28px;
   }
 
-  .route-interactive .route-visual-card svg,
-  .route-interactive .elevation-card svg {
+  /* Phone: legend as one compact row, percentages only. */
+  .route-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .route-legend-note,
+  .route-legend em {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .route-legend-items {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    font-size: var(--fs-2xs);
+    letter-spacing: 0;
+  }
+
+  .route-legend-items span {
+    white-space: nowrap;
+  }
+
+  .route-panel-head:has(.route-hint) {
+    flex-wrap: wrap;
+  }
+
+  .route-interactive .route-panel svg {
     width: 100%;
     max-width: none;
     margin-left: 0;
@@ -445,20 +465,8 @@
     max-width: min(14rem, calc(100vw - 16px));
   }
 
-  .route-legend {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem .5rem;
-    font-size: var(--fs-2xs);
-  }
-
-  .route-legend span {
-    min-width: 0;
-    gap: .3rem;
-  }
-
   .route-swatch {
-    width: 1.4rem;
+    width: .9rem;
     height: .2rem;
   }
 }

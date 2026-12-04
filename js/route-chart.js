@@ -8,12 +8,27 @@ export function initRouteChart() {
   const verySteep = token('--slope-very-steep');
   const moderate = token('--slope-moderate');
 
-  const routeColors = {
-    flach: token('--slope-flat'),
-    moderat: moderate,
-    steil: lime,
-    'sehr steil': verySteep,
-    bergab: token('--slope-downhill')
+  const bg = token('--bg');
+
+  // Gradient classes (upper bound in %, exclusive). The slope is averaged over
+  // SLOPE_WINDOW_KM so GPS noise between single trackpoints doesn't flicker.
+  const slopeClasses = [
+    { max: 7, color: token('--slope-flat') },
+    { max: 9, color: moderate },
+    { max: 11.5, color: lime },
+    { max: Infinity, color: verySteep }
+  ];
+  const SLOPE_WINDOW_KM = 0.2;
+  // Size of the runner icon that follows the pointer, in SVG units.
+  const HOVER_ICON = 48;
+  const slopeClass = (slope) =>
+    slopeClasses.findIndex((entry) => slope < entry.max);
+
+  // Label sizes in CSS pixels, independent of how far the SVG is scaled.
+  const labelPx = {
+    'section-label': 11,
+    'axis-label': 12,
+    'route-endpoint-label': 13
   };
 
   const routeDataUrl = 'assets/route/PetzensuperVerticale-detailed.json';
@@ -28,9 +43,13 @@ export function initRouteChart() {
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
   const routeViewBoxHeight = isMobile ? 660 : 410;
 
-  routeChart.setAttribute('viewBox', `0 0 1200 ${routeViewBoxHeight}`);
+  // On phones the route gets a margin above and below for the endpoint labels.
+  routeChart.setAttribute(
+    'viewBox',
+    isMobile ? `0 -110 1200 ${routeViewBoxHeight + 220}` : `0 0 1200 ${routeViewBoxHeight}`
+  );
   if (isMobile) {
-    profileChart.setAttribute('viewBox', '0 650 1200 320');
+    profileChart.setAttribute('viewBox', '0 690 1200 510');
   }
 
   const routeBox = {
@@ -41,7 +60,7 @@ export function initRouteChart() {
   };
 
   const profileBox = isMobile
-    ? { left: 63.5, top: 680, right: 1136.5, bottom: 930 }
+    ? { left: 190, top: 720, right: 1150, bottom: 1110 }
     : { left: 75, top: 450, right: 1125, bottom: 700 };
 
   const routeSvgPoint = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
@@ -175,6 +194,8 @@ export function initRouteChart() {
     return node;
   }
 
+  let smoothedSlopes = [];
+
   function showRouteHover(
     index,
     event,
@@ -183,17 +204,14 @@ export function initRouteChart() {
     routePoints,
     profilePoints
   ) {
-    const segment =
-      data.segments[
-        Math.min(index, data.segments.length - 1)
-      ];
-
     const point =
       points[
         Math.min(index, points.length - 1)
       ];
 
-    const slope = segment.slopePct;
+    const slope = smoothedSlopes[
+      Math.min(index, smoothedSlopes.length - 1)
+    ];
 
     const routePoint =
       routePoints[
@@ -238,24 +256,24 @@ export function initRouteChart() {
 
     document
       .querySelector('#route-hover-icon')
-      .setAttribute('x', routePoint.x - 15);
+      .setAttribute('x', routePoint.x - HOVER_ICON / 2);
 
     document
       .querySelector('#route-hover-icon')
-      .setAttribute('y', routePoint.y - 15);
+      .setAttribute('y', routePoint.y - HOVER_ICON / 2);
 
     document
       .querySelector('#profile-hover-icon')
-      .setAttribute('x', profilePoint.x - 12);
+      .setAttribute('x', profilePoint.x - HOVER_ICON / 2);
 
     document
       .querySelector('#profile-hover-icon')
-      .setAttribute('y', profilePoint.y - 12);
+      .setAttribute('y', profilePoint.y - HOVER_ICON / 2);
 
     routeTooltip.innerHTML =
-      `<strong>${routeFormatDecimal(point.distanceKm, 2)} km</strong>` +
-      `${routeFormatInteger(elevationGain)} m elevation gain<br />` +
-      `${routeFormatDecimal(slope, 1)}% slope`;
+      `<strong>${routeFormatDecimal(point.distanceKm, 1)} km · ${routeFormatInteger(point.elevationM)} m</strong>` +
+      `${routeFormatInteger(elevationGain)} m climbed<br />` +
+      `${routeFormatDecimal(slope, 1)} % gradient`;
 
     routeTooltip.style.opacity = '1';
 
@@ -319,6 +337,37 @@ export function initRouteChart() {
         y: profileY(p.elevationM)
       }));
 
+      // Index of the first point at or beyond the given distance.
+      const indexAtKm = (km) => {
+        let low = 0;
+        let high = points.length - 1;
+        while (low < high) {
+          const mid = (low + high) >> 1;
+          if (points[mid].distanceKm < km) low = mid + 1;
+          else high = mid;
+        }
+        return low;
+      };
+
+      smoothedSlopes = data.segments.map((segment, index) => {
+        const midKm = (points[index].distanceKm + points[index + 1].distanceKm) / 2;
+        const from = indexAtKm(Math.max(0, midKm - SLOPE_WINDOW_KM / 2));
+        const to = indexAtKm(midKm + SLOPE_WINDOW_KM / 2);
+        const distanceM = (points[to].distanceKm - points[from].distanceKm) * 1000;
+        return distanceM > 0
+          ? (points[to].elevationM - points[from].elevationM) / distanceM * 100
+          : 0;
+      });
+
+      // Consecutive segments of the same class are drawn as one shape.
+      const runs = [];
+      smoothedSlopes.forEach((slope, index) => {
+        const cls = Math.max(0, slopeClass(slope));
+        const last = runs.at(-1);
+        if (last && last.cls === cls) last.end = index;
+        else runs.push({ cls, start: index, end: index });
+      });
+
       routeLayer.appendChild(
         routeEl('polyline', {
           points: routePathFor(routePoints),
@@ -326,14 +375,11 @@ export function initRouteChart() {
         })
       );
 
-      data.segments.forEach((segment, index) => {
+      runs.forEach((run) => {
         routeLayer.appendChild(
-          routeEl('line', {
-            x1: routePoints[index].x,
-            y1: routePoints[index].y,
-            x2: routePoints[index + 1].x,
-            y2: routePoints[index + 1].y,
-            stroke: routeColors[segment.category],
+          routeEl('polyline', {
+            points: routePathFor(routePoints.slice(run.start, run.end + 2)),
+            stroke: slopeClasses[run.cls].color,
             class: 'route-segment'
           })
         );
@@ -367,15 +413,6 @@ export function initRouteChart() {
         y: finishPoint.y + 6
       };
 
-      addRouteText(
-        routeLayer,
-        'ROUTE',
-        75,
-        15,
-        {
-          class: 'section-label'
-        }
-      );
 
       addRouteText(
         routeLayer,
@@ -384,8 +421,9 @@ export function initRouteChart() {
         startLabel.y,
         {
           class: 'route-endpoint-label',
+          id: 'route-start-label',
           fill: lime,
-          'font-weight': '700',
+          'font-weight': '400',
           'text-anchor': 'middle'
         }
       );
@@ -397,8 +435,9 @@ export function initRouteChart() {
         finishLabel.y,
         {
           class: 'route-endpoint-label',
+          id: 'route-finish-label',
           fill: verySteep,
-          'font-weight': '700',
+          'font-weight': '400',
           'text-anchor': 'start'
         }
       );
@@ -408,7 +447,7 @@ export function initRouteChart() {
           cx: routePoints[0].x,
           cy: routePoints[0].y,
           r: 7,
-          fill: '#342828',
+          fill: bg,
           stroke: lime,
           'stroke-width': 3
         })
@@ -419,7 +458,7 @@ export function initRouteChart() {
           cx: routePoints.at(-1).x,
           cy: routePoints.at(-1).y,
           r: 7,
-          fill: '#342828',
+          fill: bg,
           stroke: verySteep,
           'stroke-width': 3
         })
@@ -434,7 +473,7 @@ export function initRouteChart() {
           cx: 1060,
           cy: 125,
           r: 28,
-          fill: '#342828',
+          fill: bg,
           'fill-opacity': '.9',
           stroke: lime,
           'stroke-width': 2
@@ -460,23 +499,18 @@ export function initRouteChart() {
         }
       );
 
-      routeLayer.appendChild(compass);
+      // The compass only crowds the narrow phone layout.
+      if (!isMobile) {
+        routeLayer.appendChild(compass);
+      }
 
-      addRouteText(
-        profileLayer,
-        'ELEVATION PROFILE & GRADIENT',
-        75,
-        isMobile ? 660 : 430,
-        {
-          class: 'section-label'
-        }
-      );
 
-      const elevationLabelX = isMobile ? 80 : 63;
-      const distanceLabelInset = isMobile ? 20 : 0;
-      const distanceLabelY = isMobile ? 950 : 730;
+      const elevationLabelX = profileBox.left - 14;
+      const distanceLabelY = isMobile ? 1170 : 730;
 
-      [800, 1100, 1400, 1700].forEach((elevation) => {
+      const elevationTicks = isMobile ? [1000, 1500] : [750, 1000, 1250, 1500, 1750];
+
+      elevationTicks.forEach((elevation) => {
         const y = profileY(elevation);
 
         profileLayer.appendChild(
@@ -491,7 +525,7 @@ export function initRouteChart() {
 
         addRouteText(
           profileLayer,
-          `${elevation} m`,
+          `${routeFormatInteger(elevation)} m`,
           elevationLabelX,
           y + 4,
           {
@@ -501,62 +535,137 @@ export function initRouteChart() {
         );
       });
 
-      data.segments.forEach((segment, index) => {
+      runs.forEach((run) => {
+        const top = profilePoints.slice(run.start, run.end + 2);
         profileLayer.appendChild(
           routeEl('polygon', {
             points:
-              `${profilePoints[index].x},${profilePoints[index].y} ` +
-              `${profilePoints[index + 1].x},${profilePoints[index + 1].y} ` +
-              `${profilePoints[index + 1].x},${profileBox.bottom} ` +
-              `${profilePoints[index].x},${profileBox.bottom}`,
-            fill: routeColors[segment.category],
+              routePathFor(top) +
+              ` ${top.at(-1).x},${profileBox.bottom} ${top[0].x},${profileBox.bottom}`,
+            fill: slopeClasses[run.cls].color,
             class: 'profile-fill'
           })
         );
       });
 
-      data.segments.forEach((segment, index) => {
-        profileLayer.appendChild(
-          routeEl('line', {
-            x1: profilePoints[index].x,
-            y1: profilePoints[index].y,
-            x2: profilePoints[index + 1].x,
-            y2: profilePoints[index + 1].y,
-            stroke: white,
-            class: 'profile-segment'
-          })
+      profileLayer.appendChild(
+        routeEl('polyline', {
+          points: routePathFor(profilePoints),
+          stroke: white,
+          class: 'profile-segment'
+        })
+      );
+
+      // Resting marker that hints at the interactive tooltip; removed on first use.
+      const hintIndex = indexAtKm(3.2);
+      const hintPoint = profilePoints[hintIndex];
+      const hint = routeEl('g', { class: 'profile-hint', 'aria-hidden': 'true' });
+      hint.append(
+        routeEl('line', {
+          x1: hintPoint.x,
+          y1: profileBox.top,
+          x2: hintPoint.x,
+          y2: profileBox.bottom,
+          class: 'profile-hint-line'
+        }),
+        routeEl('circle', { cx: hintPoint.x, cy: hintPoint.y, r: 30, class: 'profile-hint-pulse' }),
+        routeEl('image', {
+          href: 'assets/logos/sv_mini_ohne_text-neon.svg',
+          x: hintPoint.x - HOVER_ICON / 2,
+          y: hintPoint.y - HOVER_ICON / 2,
+          width: HOVER_ICON,
+          height: HOVER_ICON,
+          class: 'profile-hint-icon'
+        })
+      );
+      profileLayer.appendChild(hint);
+
+      const routePanel = routeChart.closest('.route-panel');
+      const markExplored = () => {
+        hint.remove();
+        routePanel?.classList.add('is-explored');
+      };
+
+      const totalKm = data.stats.distanceKm;
+      const kmTicks = isMobile ? [0, 5] : [0, 2, 4, 6, 8];
+
+      kmTicks.forEach((km) => {
+        addRouteText(
+          profileLayer,
+          `${km} km`,
+          profileX(km, totalKm),
+          distanceLabelY,
+          {
+            class: 'axis-label',
+            'text-anchor': km === 0 ? 'start' : 'middle'
+          }
         );
       });
 
       addRouteText(
         profileLayer,
-        '0 km',
-        profileBox.left + distanceLabelInset,
-        distanceLabelY,
-        { class: 'axis-label' }
-      );
-
-      addRouteText(
-        profileLayer,
-        '5 km',
-        600,
-        distanceLabelY,
-        {
-          class: 'axis-label',
-          'text-anchor': 'middle'
-        }
-      );
-
-      addRouteText(
-        profileLayer,
-        `${routeFormatDecimal(data.stats.distanceKm, 1)} km`,
-        profileBox.right - distanceLabelInset,
+        `${routeFormatDecimal(totalKm, 1)} km`,
+        profileBox.right,
         distanceLabelY,
         {
           class: 'axis-label',
           'text-anchor': 'end'
         }
       );
+
+      // Keep SVG labels at a readable pixel size, then keep the endpoint
+      // labels inside the chart.
+      const fitLabels = () => {
+        [routeChart, profileChart].forEach((chart) => {
+          const scale = chart.getBoundingClientRect().width / 1200;
+          if (!scale) return;
+          chart.querySelectorAll('text').forEach((node) => {
+            const px = labelPx[node.getAttribute('class')] || 12;
+            node.style.fontSize = `${px / scale}px`;
+          });
+        });
+
+        const finish = document.querySelector('#route-finish-label');
+        finish.setAttribute('x', finishLabel.x);
+        finish.setAttribute('y', finishLabel.y);
+        finish.setAttribute('text-anchor', 'start');
+        if (isMobile) {
+          // Above the finish point, in the free margin.
+          finish.setAttribute('x', finishPoint.x);
+          finish.setAttribute('y', finishPoint.y - 34);
+          finish.setAttribute('text-anchor', 'middle');
+          const fbox = finish.getBBox();
+          const fshift = Math.max(10 - fbox.x, Math.min(0, 1190 - (fbox.x + fbox.width)));
+          finish.setAttribute('x', finishPoint.x + fshift);
+        } else if (finish.getBBox().x + finish.getBBox().width > 1190) {
+          finish.setAttribute('x', finishPoint.x - 24);
+          finish.setAttribute('text-anchor', 'end');
+        }
+
+        const start = document.querySelector('#route-start-label');
+        const startPoint = routePoints[0];
+        start.setAttribute('x', startLabel.x);
+        start.setAttribute('y', startLabel.y);
+        let box = start.getBBox();
+
+        // On narrow screens the big label would sit on the route: put it under the start point.
+        if (isMobile) {
+          start.setAttribute('x', startPoint.x);
+          start.setAttribute('text-anchor', 'middle');
+          start.setAttribute('y', startPoint.y + box.height + 22);
+          box = start.getBBox();
+        }
+
+        const shift = Math.max(10 - box.x, Math.min(0, 1190 - (box.x + box.width)));
+        start.setAttribute('x', +start.getAttribute('x') + shift);
+      };
+
+      fitLabels();
+      let fitFrame = 0;
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(fitFrame);
+        fitFrame = requestAnimationFrame(fitLabels);
+      });
 
       const routeInteraction = routeEl(
         'polyline',
@@ -597,10 +706,10 @@ export function initRouteChart() {
         {
           id: 'route-hover-icon',
           href: 'assets/logos/sv_mini_ohne_text-neon.svg',
-          x: routePoints[0].x - 15,
-          y: routePoints[0].y - 15,
-          width: 30,
-          height: 30,
+          x: routePoints[0].x - HOVER_ICON / 2,
+          y: routePoints[0].y - HOVER_ICON / 2,
+          width: HOVER_ICON,
+          height: HOVER_ICON,
           class: 'hover-icon'
         }
       );
@@ -610,10 +719,10 @@ export function initRouteChart() {
         {
           id: 'profile-hover-icon',
           href: 'assets/logos/sv_mini_ohne_text-neon.svg',
-          x: profilePoints[0].x - 12,
-          y: profilePoints[0].y - 12,
-          width: 24,
-          height: 24,
+          x: profilePoints[0].x - HOVER_ICON / 2,
+          y: profilePoints[0].y - HOVER_ICON / 2,
+          width: HOVER_ICON,
+          height: HOVER_ICON,
           class: 'hover-icon'
         }
       );
@@ -673,6 +782,10 @@ export function initRouteChart() {
       };
 
       const hover = (event, source) => {
+        // A finger that only scrolls past the chart should not hide the hint.
+        if (event.pointerType !== 'touch') {
+          markExplored();
+        }
         if (event.pointerType !== 'touch') {
           touchTooltipPinned = false;
         }
@@ -700,6 +813,13 @@ export function initRouteChart() {
           .forEach((node) => {
             node.style.opacity = '0';
           });
+      };
+
+      // A vertical swipe hands the gesture to page scrolling.
+      const cancelTouch = () => {
+        activeTouchPointerId = null;
+        touchTooltipPinned = false;
+        hideTooltip();
       };
 
       const leave = (event) => {
@@ -751,6 +871,7 @@ export function initRouteChart() {
             hover(event, 'route');
             touchTooltipPinned = true;
             activeTouchPointerId = null;
+            markExplored();
           }
 
           routeInteraction.releasePointerCapture?.(
@@ -763,6 +884,8 @@ export function initRouteChart() {
         'pointerleave',
         leave
       );
+
+      routeInteraction.addEventListener('pointercancel', cancelTouch);
 
       profileInteraction.addEventListener(
         'pointerdown',
@@ -796,6 +919,7 @@ export function initRouteChart() {
             hover(event, 'profile');
             touchTooltipPinned = true;
             activeTouchPointerId = null;
+            markExplored();
           }
 
           profileInteraction.releasePointerCapture?.(
@@ -808,6 +932,8 @@ export function initRouteChart() {
         'pointerleave',
         leave
       );
+
+      profileInteraction.addEventListener('pointercancel', cancelTouch);
     })
     .catch(() => {
       addRouteText(
