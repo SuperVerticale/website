@@ -58,7 +58,7 @@
 
       <!-- HERO -->
       <section class="hero">
-        <video autoplay muted loop playsinline preload="metadata" aria-label="Super Verticale hero video">
+        <video autoplay muted loop playsinline preload="auto" poster="assets/videos/Mountain_Capra_Hero-poster.jpg" aria-hidden="true" data-autoplay-video>
           <source src="assets/videos/Mountain_Capra_Hero.mp4" type="video/mp4">
         </video>
 
@@ -197,54 +197,7 @@
         </div>
       </section>
 
-      <!-- MOVEMENT -->
-      <template id="movement-section-template">
-      <section class="movement">
-        <div class="movement-frame">
-          <video autoplay muted loop playsinline preload="metadata">
-            <source src="assets/wine_uphill_straight_front.mp4" type="video/mp4">
-          </video>
 
-          <div class="movement-meta micro">
-            46°32′12″N<br>
-            14°48′36″E<br>
-            Petzen / Austria
-          </div>
-        </div>
-      </section>
-      </template>
-
-      <!-- EVENT -->
-      <template id="event-section-template">
-      <section class="event-intro" id="event">
-        <div class="event-visual">
-          <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-            <source src="assets/wine_steep_left_right.mp4" type="video/mp4">
-          </video>
-
-          <div class="event-overlay">
-            <div class="event-title">
-              <div class="eyebrow">// Event</div>
-
-              <div class="event-intro-grid">
-                <h2>Reopening the<br><span>mountain</span> for<br>something<br><span>new.</span></h2>
-              </div>
-            </div>
-
-            <button class="event-note-toggle" type="button" aria-label="Show full Event note" aria-expanded="false" aria-controls="event-note-content">
-              <span class="event-note-teaser">We're reactivating<br>underused lift and hut<br>infrastructure…</span>
-              <span class="event-note-expanded" id="event-note-content" aria-hidden="true">
-                <span class="event-note-copy">
-                  <span>We’re reactivating underused lift and hut infrastructure, turning the mountain into our stage.</span>
-                  <span>Super Verticale is much more than a trail run. It’s a gathering for those who live for uncompromising mountain sports, good food and music vibes, and the culture of nature.</span>
-                </span>
-              </span>
-              <span class="event-note-indicator" aria-hidden="true">+</span>
-            </button>
-          </div>
-        </div>
-      </section>
-      </template>
 
       <!-- ROUTE -->
       <section class="route-section" id="route">
@@ -340,7 +293,7 @@
 
       <!-- WORK -->
       <section class="work">
-        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <video muted loop playsinline preload="none" aria-hidden="true" data-autoplay-video>
           <source src="assets/videos/261031Marius_Running_Up.mp4" type="video/mp4">
         </video>
 
@@ -524,7 +477,7 @@
 
       <!-- SUMMIT -->
       <section class="summit">
-        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <video muted loop playsinline preload="none" aria-hidden="true" data-autoplay-video>
           <source src="assets/videos/261031Marius_Summit_Hands.mp4" type="video/mp4">
         </video>
 
@@ -560,11 +513,22 @@
         </a>
 
         <div class="newsletter">
-          <div class="eyebrow">Get on the list</div>
-          <form class="newsletter-form">
-            <input type="email" placeholder="deine@email.com" aria-label="Email">
-            <button type="submit">→</button>
+          <div class="eyebrow" id="newsletter-title">Get on the list</div>
+          <form class="newsletter-form" aria-labelledby="newsletter-title" novalidate>
+            <label class="visually-hidden" for="newsletter-email">Email address</label>
+            <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="YOUR EMAIL ADDRESS" required>
+            <button type="submit" aria-label="Sign up for updates"><span aria-hidden="true">→</span></button>
           </form>
+          <p class="newsletter-status" role="status" aria-live="polite"></p>
+          <p class="newsletter-consent micro">By signing up you agree to receive emails from us. Unsubscribe anytime. <a href="/privacy.html#privacy-newsletter">Privacy Policy</a></p>
+        </div>
+
+        <div class="contact">
+          <div class="eyebrow">Questions?</div>
+          <a class="cta contact-button" href="mailto:run@superverticale.com?subject=Super%20Verticale">
+            Contact us <span aria-hidden="true">→</span>
+          </a>
+          <p class="contact-address micro">run@superverticale.com</p>
         </div>
 
       </section>
@@ -572,7 +536,7 @@
 
     <footer class="footer">
       <span>© 2027 Super Verticale by Capra</span>
-      <span><a href="https://www.instagram.com/superverticale" target="_blank" rel="noopener noreferrer" >Instagram</a>· <a href="legal-notice.html">Legal Notice</a></span>
+      <span><a href="https://www.instagram.com/superverticale" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="mailto:run@superverticale.com">Contact</a> · <a href="/legal-notice.html">Legal Notice</a> · <a href="/privacy.html">Privacy</a></span>
     </footer>
   </div>
 

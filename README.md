@@ -17,13 +17,12 @@ Danach `http://localhost:8000/` öffnen. Nicht per Doppelklick öffnen, da Root-
 | `index.html` | Die vollständige Website (einzige Implementierung) |
 | `mystery.html` | Öffentliche Mystery-Landingpage mit E-Mail-Signup |
 | `test/index.html` | Passwort-Gate für die Vorschau unter `/test/` |
-| `event.html` | Event-Seite mit Route (passwortgeschützt) |
 | `dashboard.html` | Privates Dashboard (passwortgeschützt) |
-| `alternative/` | Alternative Variante der Startseite |
 | `css/` | Stylesheets; `mystery.css` gehört zur Mystery-Seite und zum Gate |
 | `js/` | Skripte; `site-config.js` ist die zentrale Konfiguration |
 | `assets/` | Schriften, Logos, Bilder, Videos, Routen-Daten |
-| `backup/` | Frühere Stände |
+
+Alte Seiten und Assets liegen nicht im Repo, sondern in der Git-Historie (Tag `archive/pre-cleanup-2026-12-04`).
 
 ## Launch-Modus
 
@@ -43,10 +42,9 @@ Details zu Routing, Brevo-Anbindung und Sicherheitsgrenzen: [MYSTERY_LAUNCH.md](
 
 ## Passwortschutz
 
-Alle Passwortabfragen (`/test/`, `dashboard.html`, `event.html`) laufen clientseitig. Sie sind nur eine dezente Hürde: Quelltext und Assets bleiben auf GitHub Pages direkt abrufbar. Für vertrauliche Inhalte ist ein serverseitiger Schutz nötig, etwa Cloudflare Access.
+Alle Passwortabfragen (`/test/`, `dashboard.html`) laufen clientseitig. Sie sind nur eine dezente Hürde: Quelltext und Assets bleiben auf GitHub Pages direkt abrufbar. Für vertrauliche Inhalte ist ein serverseitiger Schutz nötig, etwa Cloudflare Access.
 
 - `dashboard.html` erwartet die Plotly-Datei unter `assets/plotly-dashboard.html`. Das Passwort wird über den SHA-256-Hash in der Konstante `passwordHash` der Datei festgelegt.
-- `event.html` nutzt die Konstante `passwordHash` in [js/event.js](js/event.js).
 
 ## Neue Events und Routen
 

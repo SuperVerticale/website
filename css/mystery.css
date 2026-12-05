@@ -129,6 +129,31 @@ button, input { font: inherit; }
 .signup-status[data-state="error"] { color: var(--error); }
 .signup-status[data-state="success"] { color: var(--mystery-lime); }
 
+.signup-consent {
+  width: min(100%, 560px);
+  margin: 6px auto 0;
+  color: var(--mystery-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.signup-consent a,
+.mystery-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mystery-legal {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: max(48px, env(safe-area-inset-left));
+  color: var(--mystery-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
 .preview-link {
   position: absolute;
   left: max(8px, env(safe-area-inset-left));

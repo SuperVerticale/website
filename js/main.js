@@ -1,8 +1,11 @@
 import { initNavigation } from './navigation.js';
 import { initRouteChart } from './route-chart.js';
+import { initNewsletter } from './newsletter.js';
+import { initVideos } from './media.js';
 
 initNavigation();
 initRouteChart();
+initVideos();
 
 const raceModeTriggers = [...document.querySelectorAll('.race-mode-trigger')];
 
@@ -268,6 +271,4 @@ if (conceptSelector) {
   setActiveConcept('vertical');
 }
 
-document.querySelector('.newsletter-form').addEventListener('submit', function (event) {
-  event.preventDefault();
-});
+initNewsletter(document.querySelector('.newsletter-form'));
