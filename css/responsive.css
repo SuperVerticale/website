@@ -1,6 +1,8 @@
 /* DESKTOP: same content, different composition */
 
 @media (min-width: 769px) {
+  :root { --header-offset: 96px; }
+
   .site-header {
     left: 24px;
     right: 24px;
@@ -41,7 +43,7 @@
     max-width: 900px;
   }
 
-  .hero-sub { font-size: 18px; }
+  .hero-sub { font-size: var(--fs-lg); }
 
   .statement {
     min-height: 66vh;
@@ -120,7 +122,7 @@
   }
 
   .event-note-toggle {
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   /* ROUTE */
@@ -142,25 +144,13 @@
   }
 
   .route-copy {
-    font-size: 17px;
+    font-size: var(--fs-md);
   }
 
   .route-interactive {
     padding-bottom: 20px;
   }
 
-  .route-visual-card {
-    padding: 14px 18px 16px;
-  }
-
-  .elevation-card {
-    padding: 12px 18px 16px;
-  }
-
-  .route-legend {
-    font-size: .8rem;
-    gap: 1.5rem;
-  }
 
   .race-modes {
     padding: 102px 7vw 108px;
@@ -172,7 +162,7 @@
   }
 
   .race-modes-head {
-    margin: 30px 0 70px;
+    margin: var(--eyebrow-gap) 0 70px;
   }
 
   .race-mode-trigger {
@@ -203,11 +193,11 @@
   }
 
   .data-fact-value {
-    font-size: 16px;
+    font-size: var(--fs-md);
   }
 
   .data-fact-label {
-    font-size: 10px;
+    font-size: var(--fs-2xs);
   }
 
   .data-grid {
@@ -217,7 +207,7 @@
   .data-row {
     grid-template-columns: 180px 1fr;
     padding: 18px 0;
-    font-size: 11px;
+    font-size: var(--fs-2xs);
   }
 
   .culture {
@@ -249,9 +239,9 @@
     font-size: clamp(7rem, 13vw, 16rem);
   }
 
-  .summit-copy { font-size: 18px; }
+  .summit-copy { font-size: var(--fs-lg); }
 
-  .summit-payoff { font-size: 24px; }
+  .summit-payoff { font-size: var(--fs-xl); }
 
   .final {
     padding: 130px 7vw 50px;
@@ -262,7 +252,7 @@
   }
 
   .final-meta {
-    font-size: 10px;
+    font-size: var(--fs-2xs);
   }
 
   .footer {
@@ -347,11 +337,11 @@
   }
 
   .data-fact-value {
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .data-fact-label {
-    font-size: 9px;
+    font-size: var(--fs-2xs);
   }
 
   .data-details {
@@ -362,7 +352,7 @@
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     gap: 12px;
     padding: 14px 0;
-    font-size: 9px;
+    font-size: var(--fs-2xs);
     letter-spacing: .4px;
     overflow-wrap: anywhere;
   }
@@ -372,7 +362,7 @@
   }
 
   .route-facts {
-    font-size: 10px;
+    font-size: var(--fs-2xs);
   }
 
   .route-facts-row {
@@ -389,7 +379,7 @@
   }
 
   .route-copy {
-    font-size: 14px;
+    font-size: var(--fs-sm);
   }
 
   .route-interactive {
@@ -397,34 +387,66 @@
     overflow: visible;
   }
 
-  .route-visual-card,
-  .elevation-card {
-    padding: 10px 12px 14px;
-    border-radius: 12px;
+  .route-panel {
+    gap: 24px;
+    padding: 24px 16px 28px;
   }
 
-  .route-interactive .route-visual-card svg,
-  .route-interactive .elevation-card svg {
+  /* Phone: legend as one compact row, percentages only. */
+  .route-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .route-legend-note,
+  .route-legend em {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .route-legend-items {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    font-size: var(--fs-2xs);
+    letter-spacing: 0;
+  }
+
+  .route-legend-items span {
+    white-space: nowrap;
+  }
+
+  .route-panel-head:has(.route-hint) {
+    flex-wrap: wrap;
+  }
+
+  .route-interactive .route-panel svg {
     width: 100%;
     max-width: none;
     margin-left: 0;
   }
 
   .route-interactive text {
-    font-size: 16px;
+    font-size: var(--fs-md);
   }
 
   .route-interactive .axis-label {
-    font-size: 16px;
+    font-size: var(--fs-md);
   }
 
   .route-interactive .section-label {
-    font-size: 16px;
+    font-size: var(--fs-md);
     letter-spacing: 1px;
   }
 
   .route-interactive .route-endpoint-label {
-    font-size: 18px;
+    font-size: var(--fs-lg);
   }
 
   .route-interactive .route-base {
@@ -443,20 +465,8 @@
     max-width: min(14rem, calc(100vw - 16px));
   }
 
-  .route-legend {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem .5rem;
-    font-size: 10px;
-  }
-
-  .route-legend span {
-    min-width: 0;
-    gap: .3rem;
-  }
-
   .route-swatch {
-    width: 1.4rem;
+    width: .9rem;
     height: .2rem;
   }
 }

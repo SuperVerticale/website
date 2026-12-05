@@ -1,3 +1,4 @@
+/* Mystery page, gate and confirmed page keep TT Chocolates (as before) until the headline font is decided. */
 @font-face {
   font-family: "TT Chocolates";
   src: url("/assets/fonts/tt-chocolates-regular.woff2") format("woff2");
@@ -6,11 +7,12 @@
 
 :root {
   color-scheme: dark;
-  --mystery-ink: #171512;
-  --mystery-paper: #f5f5f0;
-  --mystery-lime: #e3f15b;
-  --mystery-muted: rgba(245, 245, 240, .68);
-  --mystery-line: rgba(245, 245, 240, .36);
+  /* Aliases onto the CI tokens in variables.css (loaded before this file). */
+  --mystery-ink: var(--bg);
+  --mystery-paper: var(--white);
+  --mystery-lime: var(--lime);
+  --mystery-muted: var(--muted);
+  --mystery-line: var(--line-strong);
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +26,7 @@ html, body {
 
 body {
   color: var(--mystery-paper);
-  font-family: "TT Chocolates", "Arial Narrow", Arial, sans-serif;
+  font-family: "TT Chocolates", var(--display);
 }
 
 button, input { font: inherit; }
@@ -131,7 +133,7 @@ button, input { font: inherit; }
   font-size: 12px;
 }
 
-.signup-status[data-state="error"] { color: #ffb8a9; }
+.signup-status[data-state="error"] { color: var(--error); }
 .signup-status[data-state="success"] { color: var(--mystery-lime); }
 
 .signup-consent {
@@ -210,7 +212,7 @@ button, input { font: inherit; }
 }
 
 .access-form button:disabled { cursor: wait; opacity: .65; }
-.access-status { min-height: 36px; margin-top: 14px; color: #ffb8a9; font-size: 12px; }
+.access-status { min-height: 36px; margin-top: 14px; color: var(--error); font-size: 12px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 @keyframes mountain-arrive {
