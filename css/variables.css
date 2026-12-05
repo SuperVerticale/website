@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "TT Chocolates";
-  src: url("/assets/fonts/tt-chocolates-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* JetBrains Mono, SIL Open Font License 1.1 (assets/fonts/OFL-JetBrainsMono.txt) */
 @font-face {
   font-family: "JetBrains Mono";
@@ -33,7 +25,8 @@
   --line-strong: rgba(245,245,245,.36);
   --muted: rgba(245,245,245,.68);
   --error: #ffb8a9;
-  --display: "TT Chocolates", "Arial Narrow", Arial, sans-serif;
+  /* Headline font not decided yet (TT Chocolates Bold, Jost, ...): main site stays on the original Arial Narrow until then. */
+  --display: "Arial Narrow", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 
   /* Type scale (non-display sizes; headlines use fluid clamp() in sections.css) */
