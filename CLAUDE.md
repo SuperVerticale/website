@@ -32,7 +32,7 @@ No archive folders in the repo: everything here is served publicly by GitHub Pag
 - **Newsletter:** form (`mystery.html`) → Cloudflare Worker `superverticale-newsletter` (URL in `site-config.js`) → Brevo double opt-in → `confirmed.html`. Worker code and secrets are **not** in this repo.
 - **Instagram feed:** Feedsnap widget in the Culture section of `index.html` (`<feedsnap-feed feed-id="HrggbDM6">`, script `feedsnap.app/widget/feed.js`, styling in `css/sections.css`).
 - **Analytics:** Cloudflare Web Analytics is managed outside the repo – don't add a tracking script.
-- **Hosting:** GitHub Pages from `main`, folder `/` (root), custom domain via `CNAME`. DNS at Cloudflare (DNS only), email at Zoho.
+- **Hosting:** GitHub Pages from `main`, folder `/` (root), custom domain via `CNAME`. DNS at Cloudflare: the website records (four A records + `www`) are **Proxied** (orange cloud), so traffic passes through Cloudflare; mail/Brevo/TXT records are DNS only. Email at Zoho.
 
 ## Preview locally
 
