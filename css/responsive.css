@@ -24,12 +24,8 @@
     flex-basis: 64px;
   }
 
-  /* Menu opens as a pebble under the "+" instead of across the full width */
   .mobile-menu {
     top: calc(env(safe-area-inset-top, 0px) + 92px);
-    left: auto;
-    right: 24px;
-    width: min(380px, calc(100vw - 48px));
   }
 
   .hero {
@@ -486,8 +482,5 @@
   .event-visual,
   .event-note-teaser,
   .event-note-expanded,
-  .data-details,
-  .site-header > a,
-  .header-menu,
-  .mobile-menu { transition: none; }
+  .data-details { transition: none; }
 }

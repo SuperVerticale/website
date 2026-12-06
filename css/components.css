@@ -42,7 +42,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--pebble-pill);
+  border-radius: 999px;
   background: transparent;
   border: var(--glass-border);
   box-shadow: var(--glass-shadow);
@@ -50,11 +50,6 @@
   -webkit-backdrop-filter: var(--glass-blur);
   pointer-events: auto;
   overflow: hidden;
-  transition: border-radius .7s var(--pebble-ease);
-}
-
-.site-header:has(.header-menu[aria-expanded="true"]) > a {
-  border-radius: var(--pebble-pill-open);
 }
 
 .logo {
@@ -78,7 +73,7 @@
   align-items: center;
   justify-content: center;
   border: var(--glass-border);
-  border-radius: var(--pebble-button);
+  border-radius: 999px;
   background: transparent;
   color: var(--white);
   font-family: var(--display);
@@ -93,14 +88,7 @@
   pointer-events: auto;
   transition:
     background .2s ease,
-    transform .5s var(--pebble-ease),
-    border-radius .7s var(--pebble-ease);
-}
-
-/* Open: the "+" turns into an "x" by rotating, the pebble shifts shape */
-.header-menu[aria-expanded="true"] {
-  border-radius: var(--pebble-button-open);
-  transform: rotate(45deg);
+    transform .2s ease;
 }
 
 .header-menu:hover,
@@ -112,10 +100,6 @@
   transform: scale(.96);
 }
 
-.header-menu[aria-expanded="true"]:active {
-  transform: rotate(45deg) scale(.96);
-}
-
 /* MOBILE MENU */
 
 .mobile-menu {
@@ -124,34 +108,18 @@
   top: calc(env(safe-area-inset-top, 0px) + 78px);
   left: 12px;
   right: 12px;
-  display: block;
-  padding: 32px 36px 36px;
+  display: none;
+  padding: 24px;
   background: transparent;
   border: var(--glass-border);
-  border-radius: var(--pebble-panel);
+  border-radius: 22px;
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-shadow);
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-10px) scale(.96);
-  transform-origin: 90% 0;
-  transition:
-    opacity .35s ease,
-    transform .5s var(--pebble-ease),
-    visibility 0s linear .5s;
 }
 
 .mobile-menu.is-open {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-  transition:
-    opacity .35s ease,
-    transform .5s var(--pebble-ease),
-    visibility 0s;
+  display: block;
 }
 
 .mobile-menu nav {

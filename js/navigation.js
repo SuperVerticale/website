@@ -8,6 +8,7 @@ export function initNavigation() {
 
     menuButton.setAttribute('aria-expanded', isOpen);
     menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    menuButton.textContent = isOpen ? '×' : '+';
   });
 
   mobileMenuLinks.forEach(function (link) {
@@ -16,6 +17,7 @@ export function initNavigation() {
         mobileMenu.classList.remove('is-open');
         menuButton.setAttribute('aria-expanded', 'false');
         menuButton.setAttribute('aria-label', 'Open menu');
+        menuButton.textContent = '+';
       }, 0);
     });
   });
