@@ -17,6 +17,7 @@ Jeder Pull Request bekommt automatisch eine Vorschau über Cloudflare Pages (Pro
 - Auf `*.pages.dev` zeigt `/` die Vollseite (siehe `js/entry.js`), die Mystery-Seite liegt unter `/mystery.html`.
 - Vorschauen tragen `X-Robots-Tag: noindex` und landen nicht in Suchmaschinen.
 - Die Newsletter-Anmeldung funktioniert in der Vorschau nicht (der Worker erlaubt nur `https://superverticale.com`). Das ist so gewollt.
+- Neue Vorschau für einen Branch, der vor der Einrichtung existierte: einfach einen neuen Commit pushen.
 - Produktion bleibt GitHub Pages: Merge in `main` → superverticale.com. Automatische Produktions-Deployments sind in Cloudflare Pages ausgeschaltet.
 
 ## Struktur
