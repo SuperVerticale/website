@@ -83,27 +83,111 @@
   .hero-facts span { white-space: nowrap; }
 }
 
-.scroll-cue {
-  position: absolute;
-  right: 20px;
-  bottom: 28px;
-  z-index: 4;
+/* SCROLL ALTIMETER (fixed, right edge, whole page) */
+
+.altimeter {
+  position: fixed;
+  z-index: 9000;
+  right: calc(env(safe-area-inset-right, 0px) + 20px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-end;
+  gap: 10px;
   color: var(--lime);
   font-family: var(--mono);
   font-size: var(--fs-2xs);
-  letter-spacing: 2px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
+  pointer-events: none;
 }
 
-.scroll-cue::after {
-  content: "↓";
-  font-size: var(--fs-lg);
-  line-height: 1;
-  letter-spacing: 0;
+.altimeter-track {
+  position: relative;
+  width: 1px;
+  height: clamp(90px, 26vh, 240px);
+  margin-right: 4px;
+  background: var(--line-strong);
+}
+
+.altimeter-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: calc(var(--altimeter-progress, 0) * 100%);
+  background: var(--lime);
+}
+
+.altimeter-head {
+  position: absolute;
+  left: -3px;
+  bottom: calc(var(--altimeter-progress, 0) * 100%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  transform: translateY(50%);
+  box-shadow: 0 0 0 4px rgba(224,241,49,.18);
+}
+
+.altimeter-tick {
+  position: absolute;
+  right: 0;
+  width: 5px;
+  height: 1px;
+  background: var(--line-strong);
+  transition: width .3s, background-color .3s;
+}
+
+.altimeter-tick.is-passed {
+  width: 7px;
+  background: var(--lime);
+}
+
+.altimeter-value {
+  min-width: 9ch;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.altimeter-label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Phones: shrink into the 22px side gutter so it never sits on content.
+   Value runs vertically (reads bottom → top, like the climb), label hidden. */
+@media (max-width: 768px) {
+  .altimeter {
+    right: calc(env(safe-area-inset-right, 0px) + 5px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    align-items: center;
+    gap: 12px;
+  }
+
+  .altimeter-track {
+    height: clamp(80px, 16vh, 140px);
+    margin-right: 0;
+  }
+
+  .altimeter-value {
+    min-width: 0;
+    min-height: 8ch;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .altimeter-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .altimeter-tick { transition: none; }
 }
 
 /* PARTNERS */
