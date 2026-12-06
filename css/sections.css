@@ -161,15 +161,12 @@
   display: flex;
   align-items: center;
   height: 46px;
-  color: var(--gray);
-  font-family: var(--mono);
   opacity: .66;
-  transition: opacity 220ms ease, color 220ms ease;
+  transition: opacity 220ms ease;
 }
 
 .partner-logo a:hover,
 .partner-logo a:focus-visible {
-  color: var(--white);
   opacity: 1;
 }
 
@@ -178,7 +175,6 @@
   outline-offset: var(--focus-offset);
 }
 
-.partner-logo svg,
 .partner-logo img {
   display: block;
   width: auto;
@@ -186,11 +182,6 @@
   height: 100%;
   object-fit: contain;
   overflow: visible;
-}
-
-.partner-logo text {
-  fill: currentColor;
-  font-family: inherit;
 }
 
 .partner-reveal {
