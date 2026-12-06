@@ -26,6 +26,9 @@
 
   .mobile-menu {
     top: calc(env(safe-area-inset-top, 0px) + 92px);
+    left: auto;
+    right: 24px;
+    width: min(340px, calc(100vw - 48px));
   }
 
   .hero {
@@ -477,10 +480,48 @@
   }
 }
 
+/* WIDE DESKTOP: logo and menu links in one glass bar, no "+" menu */
+@media (min-width: 1100px) {
+  .site-header:has(.nav) {
+    padding: 0 12px 0 32px;
+    border: var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass-surface);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    pointer-events: auto;
+  }
+
+  .site-header:has(.nav) > a {
+    flex: 0 0 auto;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: visible;
+  }
+
+  .site-header .nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .site-header:has(.nav) .header-menu,
+  .mobile-menu {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .event-visual,
   .event-note-teaser,
   .event-note-expanded,
-  .data-details { transition: none; }
+  .data-details,
+  .nav a,
+  .header-menu,
+  .mobile-menu { transition: none; }
 }
