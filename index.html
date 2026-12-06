@@ -85,37 +85,31 @@
       </section>
 
       <!-- PARTNERS -->
-      <!-- Go-live: two partners + staggered reveal. To add a partner, copy a .partner-card and put the logo (SVG) in /assets/partners/. -->
+      <!-- Go-live: two partners + staggered reveal, logos keep the size of the former logo strip.
+           To add a partner, copy a .partner-logo and put the logo (SVG) in /assets/partners/. -->
       <section class="partners" aria-labelledby="partners-label">
         <div class="partners-inner">
           <h2 class="partners-label" id="partners-label">// Partners</h2>
-          <ul class="partners-grid">
-            <li class="partner-card">
-              <a class="partner-card-link" href="#" target="_blank" rel="noopener">
-                <span class="partner-card-logo">
-                  <!-- TODO: replace with <img src="/assets/partners/partner-1.svg" alt="Partner name" width="…" height="…"> -->
-                  <svg viewBox="0 0 160 48" role="img" aria-label="Partner one">
-                    <text x="0" y="31" font-size="18" font-weight="700" letter-spacing="2">PARTNER 01</text>
-                  </svg>
-                </span>
-                <span class="partner-card-text">One sentence about what this partner brings to Super Verticale.</span>
+          <ul class="partners-list">
+            <li class="partner-logo">
+              <a href="#" target="_blank" rel="noopener">
+                <!-- TODO: replace with <img src="/assets/partners/partner-1.svg" alt="Partner name" width="…" height="…"> -->
+                <svg viewBox="0 0 160 48" role="img" aria-label="Partner one">
+                  <text x="0" y="30" font-size="17" font-weight="700" letter-spacing="2">PARTNER 01</text>
+                </svg>
               </a>
             </li>
-            <li class="partner-card">
-              <a class="partner-card-link" href="#" target="_blank" rel="noopener">
-                <span class="partner-card-logo">
-                  <!-- TODO: replace with <img src="/assets/partners/partner-2.svg" alt="Partner name" width="…" height="…"> -->
-                  <svg viewBox="0 0 160 48" role="img" aria-label="Partner two">
-                    <text x="0" y="31" font-size="18" font-weight="700" letter-spacing="2">PARTNER 02</text>
-                  </svg>
-                </span>
-                <span class="partner-card-text">One sentence about what this partner brings to Super Verticale.</span>
+            <li class="partner-logo">
+              <a href="#" target="_blank" rel="noopener">
+                <!-- TODO: replace with <img src="/assets/partners/partner-2.svg" alt="Partner name" width="…" height="…"> -->
+                <svg viewBox="0 0 160 48" role="img" aria-label="Partner two">
+                  <text x="0" y="30" font-size="17" font-weight="700" letter-spacing="2">PARTNER 02</text>
+                </svg>
               </a>
             </li>
-            <li class="partner-card partner-card--reveal">
+            <li class="partner-reveal">
               <span class="partner-reveal-icon" aria-hidden="true">+</span>
-              <p class="partner-reveal-title">More partners<br>revealed soon</p>
-              <a class="partner-reveal-cta" href="mailto:run@superverticale.com?subject=Partnership%20Super%20Verticale">Become a partner <span aria-hidden="true">→</span></a>
+              <span>More partners<br>revealed soon</span>
             </li>
           </ul>
         </div>
