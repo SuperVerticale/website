@@ -169,7 +169,7 @@
   }
 
   .altimeter-track {
-    height: clamp(80px, 16vh, 140px);
+    height: clamp(120px, 24vh, 210px);
     margin-right: 0;
   }
 
