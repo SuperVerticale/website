@@ -271,9 +271,9 @@
   }
 
   /* Icon visible at 180px (was 320px × scale .75 = 240px), shrunk around
-     its previous center: x = 50% + 40px, y = 180px + 160px. */
+     its previous center (x = 50% + 40px), then nudged 20px down. */
   .hero-logo {
-    top: 250px;
+    top: 270px;
     left: calc(50% + 40px);
     width: 180px;
     scale: 1;
