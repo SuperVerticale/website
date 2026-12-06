@@ -81,7 +81,6 @@
           </a>
         </div>
 
-        <div class="scroll-cue">Scroll</div>
       </section>
 
       <!-- PARTNERS -->
@@ -464,6 +463,13 @@
   </div>
 
   <div class="route-tooltip" id="route-tooltip" aria-hidden="true"></div>
+
+  <!-- Scroll altimeter: fills while scrolling, counts up to the race's elevation gain (data-total, metres). Logic in js/altimeter.js -->
+  <div class="altimeter" data-total="1074" aria-hidden="true">
+    <span class="altimeter-track"><span class="altimeter-fill"></span><span class="altimeter-head"></span></span>
+    <span class="altimeter-value">↑ 0 M</span>
+    <span class="altimeter-label">Scroll ↓</span>
+  </div>
 
   <script type="module" src="js/main.js"></script>
 </body>

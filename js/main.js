@@ -2,10 +2,12 @@ import { initNavigation } from './navigation.js';
 import { initRouteChart } from './route-chart.js';
 import { initNewsletter } from './newsletter.js';
 import { initVideos } from './media.js';
+import { initAltimeter } from './altimeter.js';
 
 initNavigation();
 initRouteChart();
 initVideos();
+initAltimeter();
 
 const raceModeTriggers = [...document.querySelectorAll('.race-mode-trigger')];
 
