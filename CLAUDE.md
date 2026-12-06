@@ -44,6 +44,7 @@ In mystery mode `/` redirects to `mystery.html` – open `/index.html` directly 
 
 - **Never push to `main`.** Work on a feature branch and open a pull request; Mow reviews and merges.
 - Merging to `main` = live on GitHub Pages within ~1–2 min.
+- **PR previews:** Cloudflare Pages (project `superverticale`) deploys every PR branch to `<branch>.superverticale.pages.dev` and links it in the PR. On `*.pages.dev`, `/` shows the full site (`js/entry.js`). Newsletter signup does not work there (Worker CORS allows only superverticale.com). Point Mow to the preview link instead of screenshots.
 
 ## Rules
 

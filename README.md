@@ -10,6 +10,15 @@ python3 -m http.server 8000
 
 Danach `http://localhost:8000/` öffnen. Nicht per Doppelklick öffnen, da Root-Pfade und `fetch()` HTTP benötigen.
 
+## PR-Vorschau (Cloudflare Pages)
+
+Jeder Pull Request bekommt automatisch eine Vorschau über Cloudflare Pages (Projekt `superverticale`, verbunden mit diesem Repo, kein Build-Schritt, Ausgabeverzeichnis = Repo-Wurzel). Der Link erscheint als Kommentar bzw. Check im PR, zusätzlich gibt es pro Branch eine feste Adresse `<branch>.superverticale.pages.dev`.
+
+- Auf `*.pages.dev` zeigt `/` die Vollseite (siehe `js/entry.js`), die Mystery-Seite liegt unter `/mystery.html`.
+- Vorschauen tragen `X-Robots-Tag: noindex` und landen nicht in Suchmaschinen.
+- Die Newsletter-Anmeldung funktioniert in der Vorschau nicht (der Worker erlaubt nur `https://superverticale.com`). Das ist so gewollt.
+- Produktion bleibt GitHub Pages: Merge in `main` → superverticale.com. Automatische Produktions-Deployments sind in Cloudflare Pages ausgeschaltet.
+
 ## Struktur
 
 | Pfad | Inhalt |
