@@ -209,9 +209,26 @@
     padding: 22px 22px 26px;
   }
 
+  /* One row on phones: logos scale down slightly on narrow screens instead of wrapping. */
+  .partners-list {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: clamp(10px, 3vw, 28px);
+  }
+
   .partner-logo a,
   .partner-reveal {
-    height: 38px;
+    height: clamp(24px, 15vw - 24px, 38px);
+  }
+
+  .partner-reveal {
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .partner-reveal-icon {
+    font-size: var(--fs-md);
   }
 }
 
