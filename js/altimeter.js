@@ -9,7 +9,7 @@ export function initAltimeter() {
   if (!altimeter) return;
 
   const track = altimeter.querySelector('.altimeter-track');
-  const value = altimeter.querySelector('.altimeter-value');
+  const value = altimeter.querySelector('.altimeter-metres');
   const label = altimeter.querySelector('.altimeter-label');
   const total = Number(altimeter.dataset.total) || 0;
   const sections = [...document.querySelectorAll('main > section')];
@@ -40,7 +40,7 @@ export function initAltimeter() {
     frame = 0;
     const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll()));
     altimeter.style.setProperty('--altimeter-progress', progress.toFixed(4));
-    value.textContent = `↑ ${formatMetres(Math.round(progress * total))} M`;
+    value.textContent = `${formatMetres(Math.round(progress * total))} M`;
 
     const text = progress < 0.01 ? 'Scroll ↓' : progress > 0.995 ? 'Summit' : 'Petzen';
     if (label.textContent !== text) label.textContent = text;
