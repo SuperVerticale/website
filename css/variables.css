@@ -37,8 +37,8 @@
   --fs-lg: 18px;
   --fs-xl: 24px;
 
-  /* Glass surfaces (header, menu): matte frosted glass with grain and a soft "puffy" relief */
-  --glass-surface: url("/assets/textures/grain.png"), linear-gradient(160deg, rgba(245,245,245,.18), rgba(52,40,40,.36));
+  /* Glass surfaces (header, menu): frosted glass with a soft "puffy" relief */
+  --glass-surface: linear-gradient(160deg, rgba(245,245,245,.18), rgba(52,40,40,.36));
   --glass-border: 1px solid rgba(245,245,245,.16);
   --glass-shadow:
     inset 0 1px 0 rgba(255,255,255,.6),
@@ -50,7 +50,7 @@
     inset 2px 3px 6px rgba(255,255,255,.2),
     inset -3px -4px 8px rgba(0,0,0,.25);
   --glass-blur: blur(22px) saturate(1.15);
-  --glass-lime: url("/assets/textures/grain.png"), linear-gradient(160deg, #eef77a, #d3e320);
+  --glass-lime: linear-gradient(160deg, #eef77a, #d3e320);
   --emboss: 0 1px 0 rgba(255,255,255,.3), 0 -1px 0 rgba(0,0,0,.3);
 
   /* Layout rhythm */
