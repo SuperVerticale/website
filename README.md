@@ -12,7 +12,7 @@ Danach `http://localhost:8000/` öffnen. Nicht per Doppelklick öffnen, da Root-
 
 ## PR-Vorschau (Cloudflare Pages)
 
-Jeder Pull Request bekommt automatisch eine Vorschau über Cloudflare Pages (Projekt `superverticale`, verbunden mit diesem Repo, kein Build-Schritt, Ausgabeverzeichnis = Repo-Wurzel). Der Link erscheint als Kommentar bzw. Check im PR, zusätzlich gibt es pro Branch eine feste Adresse `<branch>.superverticale.pages.dev`.
+Jeder Pull Request bekommt automatisch eine Vorschau über Cloudflare Pages (Projekt `website`, verbunden mit diesem Repo, kein Build-Schritt, Ausgabeverzeichnis = Repo-Wurzel). Der Link erscheint als Kommentar bzw. Check im PR, zusätzlich gibt es pro Branch eine feste Adresse `<branch>.website-al4.pages.dev`.
 
 - Auf `*.pages.dev` zeigt `/` die Vollseite (siehe `js/entry.js`), die Mystery-Seite liegt unter `/mystery.html`.
 - Vorschauen tragen `X-Robots-Tag: noindex` und landen nicht in Suchmaschinen.
