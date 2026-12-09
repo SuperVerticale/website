@@ -45,7 +45,8 @@
 }
 
 .hero-title {
-  font-size: clamp(4.2rem, 17vw, 11rem);
+  /* 18vw ≈ the old 4.2rem floor at 375px, but keeps shrinking below so 320px phones don't clip. */
+  font-size: clamp(3rem, 18vw, 11rem);
   line-height: .76;
   letter-spacing: -.07em;
   font-weight: 900;
@@ -1636,7 +1637,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 
 .final h2 {
   margin-top: var(--eyebrow-gap);
-  font-size: clamp(4.2rem, 18vw, 12rem);
+  font-size: clamp(3rem, 18vw, 12rem);
   line-height: .74;
   letter-spacing: -.075em;
   font-weight: 900;
