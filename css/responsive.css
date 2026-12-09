@@ -261,6 +261,16 @@
   .footer {
     padding: 35px 7vw 55px;
   }
+
+  /* Same left edge (7vw) as the other section eyebrows, no centered max-width box. */
+  .partners {
+    padding-right: 7vw;
+    padding-left: 7vw;
+  }
+
+  .partners-inner {
+    width: 100%;
+  }
 }
 
 @media (max-width: 768px) {
