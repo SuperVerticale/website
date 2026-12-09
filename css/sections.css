@@ -45,7 +45,8 @@
 }
 
 .hero-title {
-  font-size: clamp(4.2rem, 17vw, 11rem);
+  /* 18vw ≈ the old 4.2rem floor at 375px, but keeps shrinking below so 320px phones don't clip. */
+  font-size: clamp(3rem, 18vw, 11rem);
   line-height: .76;
   letter-spacing: -.07em;
   font-weight: 900;
@@ -226,16 +227,10 @@
   margin: 0 auto;
 }
 
+/* Look comes from .eyebrow (same as the other section headers); only reset the h2 defaults. */
 .partners-label {
   margin: 0 0 14px;
-  color: var(--gray);
-  font-family: var(--mono);
-  font-size: var(--fs-2xs);
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  opacity: .62;
 }
 
 /* Same logo size as the former marquee strip (46px desktop / 38px mobile). */
@@ -276,7 +271,7 @@
   overflow: visible;
 }
 
-/* Quiet hint, same voice as the "// Partners" label. */
+/* Quiet hint in the gray mono voice of the site's micro text. */
 .partner-reveal {
   display: flex;
   align-items: center;
@@ -1642,7 +1637,7 @@ body[data-concept-variant="horizontal"] .concept-horizontal {
 
 .final h2 {
   margin-top: var(--eyebrow-gap);
-  font-size: clamp(4.2rem, 18vw, 12rem);
+  font-size: clamp(3rem, 18vw, 12rem);
   line-height: .74;
   letter-spacing: -.075em;
   font-weight: 900;

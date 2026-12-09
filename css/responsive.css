@@ -33,7 +33,7 @@
 
   .hero {
     min-height: 100vh;
-    padding: 140px 6vw 60px;
+    padding: 140px 7vw 60px;
   }
 
   .hero-logo {
@@ -150,13 +150,19 @@
     font-size: var(--fs-md);
   }
 
+  /* Full width between the 7vw edges, like the headings above it. */
   .route-interactive {
+    width: 100%;
     padding-bottom: 20px;
   }
 
 
   .race-modes {
     padding: 102px 7vw 108px;
+  }
+
+  .race-modes-inner {
+    width: 100%;
   }
 
   .race-modes-inner {
@@ -226,7 +232,7 @@
   }
 
   .culture-feed {
-    padding: 0 5vw;
+    padding: 0 7vw;
   }
 
   .culture-note {
@@ -260,6 +266,16 @@
 
   .footer {
     padding: 35px 7vw 55px;
+  }
+
+  /* Same left edge (7vw) as the other section eyebrows, no centered max-width box. */
+  .partners {
+    padding-right: 7vw;
+    padding-left: 7vw;
+  }
+
+  .partners-inner {
+    width: 100%;
   }
 }
 
