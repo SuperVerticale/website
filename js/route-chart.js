@@ -464,47 +464,6 @@ export function initRouteChart() {
         })
       );
 
-      const compass = routeEl('g', {
-        id: 'compass'
-      });
-
-      compass.appendChild(
-        routeEl('circle', {
-          cx: 1060,
-          cy: 125,
-          r: 28,
-          fill: bg,
-          'fill-opacity': '.9',
-          stroke: lime,
-          'stroke-width': 2
-        })
-      );
-
-      compass.appendChild(
-        routeEl('path', {
-          d: 'M1060 143V107M1060 107L1052 121H1068Z',
-          fill: lime
-        })
-      );
-
-      addRouteText(
-        compass,
-        'N',
-        1060,
-        92,
-        {
-          fill: moderate,
-          'text-anchor': 'middle',
-          'font-weight': '700'
-        }
-      );
-
-      // The compass only crowds the narrow phone layout.
-      if (!isMobile) {
-        routeLayer.appendChild(compass);
-      }
-
-
       const elevationLabelX = profileBox.left - 14;
       const distanceLabelY = isMobile ? 1170 : 730;
 
