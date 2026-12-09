@@ -296,6 +296,18 @@
   line-height: 1;
 }
 
+/* Desktop/tablet: the logos don't fill the 1240px row, so center label and logos
+   on the page instead of leaving them stuck to the left edge of the container. */
+@media (min-width: 769px) {
+  .partners-label {
+    text-align: center;
+  }
+
+  .partners-list {
+    justify-content: center;
+  }
+}
+
 @media (max-width: 768px) {
   .partners {
     padding: 22px 22px 26px;
