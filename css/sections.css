@@ -199,6 +199,110 @@
   .altimeter-tick { transition: none; }
 }
 
+/* SUMMIT FLAG – easter egg at page end (js/altimeter.js): pulse on the summit dot,
+   a line grows out of it, the card rolls out from the line, holds 4 s, rolls back in. */
+
+.altimeter.is-summit .altimeter-head {
+  animation: summit-ping .9s ease-out both;
+}
+
+@keyframes summit-ping {
+  0%   { box-shadow: 0 0 0 4px rgba(224,241,49,.18), 0 0 0 0 rgba(224,241,49,.5); }
+  60%  { box-shadow: 0 0 0 6px rgba(224,241,49,.3), 0 0 0 18px rgba(224,241,49,0); }
+  100% { box-shadow: 0 0 0 6px rgba(224,241,49,.26), 0 0 0 14px rgba(224,241,49,.1); }
+}
+
+.summit-flag {
+  position: fixed;
+  z-index: 9001;
+  padding-right: 16px;
+  color: var(--white);
+  font-family: var(--mono);
+  pointer-events: none;
+}
+
+.summit-flag-line {
+  position: absolute;
+  top: var(--summit-dot, 50%);
+  right: 0;
+  width: 16px;
+  height: 1px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .2s ease-out .2s;
+}
+
+.summit-flag-card {
+  max-width: calc(100vw - 72px);
+  padding: 10px 14px 11px;
+  border: var(--glass-border);
+  border-radius: 10px;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-shadow-sm);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  white-space: nowrap;
+  opacity: 0;
+  clip-path: inset(0 0 0 100% round 10px);
+  transition: clip-path .4s cubic-bezier(.2,.7,.2,1), opacity .25s ease-out;
+}
+
+.summit-flag.is-open .summit-flag-line {
+  transform: scaleX(1);
+}
+
+.summit-flag.is-open .summit-flag-card {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round 10px);
+  transition-delay: .4s;
+}
+
+/* Closing: card rolls in first, then the line retracts into the dot. */
+.summit-flag:not(.is-open) .summit-flag-line { transition-delay: .25s; }
+
+.summit-flag-kicker {
+  color: var(--lime);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.summit-flag-time {
+  margin-top: 5px;
+  font-size: var(--fs-sm);
+}
+
+.summit-flag-time b {
+  margin-right: 6px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  vertical-align: -2px;
+}
+
+.summit-flag-date {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.summit-flag-date em {
+  color: var(--lime);
+  font-style: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .altimeter.is-summit .altimeter-head { animation: none; box-shadow: 0 0 0 6px rgba(224,241,49,.26); }
+  .summit-flag-line { transform: none; opacity: 0; transition: opacity .3s; }
+  .summit-flag.is-open .summit-flag-line { opacity: 1; }
+  .summit-flag-card { clip-path: none; transition: opacity .3s; }
+  .summit-flag.is-open .summit-flag-card { transition-delay: 0s; }
+}
+
 /* PARTNERS */
 
 .production-page {

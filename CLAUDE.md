@@ -14,7 +14,7 @@ Static website for **superverticale.com** (trail running event "Super Verticale"
 | `test/index.html` + `js/preview-gate.js` | Password-gated preview of the full site at `/test/` (iframe) |
 | `dashboard.html` | Password-gated (hash in the file) |
 | `js/route-chart.js`, `assets/route/` | Interactive route + elevation profile (workflow: `ROUTE_WORKFLOW.md`) |
-| `js/altimeter.js` | Scroll altimeter at the right edge (`.altimeter` in `index.html`): fills while scrolling, counts up to `data-total` (1074 m) |
+| `js/altimeter.js` | Scroll altimeter at the right edge (`.altimeter` in `index.html`): fills while scrolling, counts up to `data-total` (1074 m). Easter egg at the page end: summit flag with the visitor’s scroll time (shows once, 4 s) |
 | `legal-notice.html` | Legal notice |
 
 ## Old versions
