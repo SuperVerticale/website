@@ -7,7 +7,7 @@ const formatTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
 
 // Easter egg: reaching the summit (page end) shows a small flag next to the altimeter's
 // summit dot with the visitor's "scroll time" from 0 m to the top. Once per page load.
-const SUMMIT_HOLD_MS = 3000;
+const SUMMIT_HOLD_MS = 4000;
 const INTERACTIVE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 function summitLine(seconds) {

@@ -200,7 +200,7 @@
 }
 
 /* SUMMIT FLAG – easter egg at page end (js/altimeter.js): pulse on the summit dot,
-   a line grows out of it, the card rolls out from the line, holds 3 s, rolls back in. */
+   a line grows out of it, the card rolls out from the line, holds 4 s, rolls back in. */
 
 .altimeter.is-summit .altimeter-head {
   animation: summit-ping .9s ease-out both;
