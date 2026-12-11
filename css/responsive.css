@@ -536,39 +536,46 @@
   }
 }
 
-/* DESKTOP (mouse/trackpad only, so tablets keep the glass bar and panel):
-   no outer glass container. Logo, menu links and the opened menu items each
-   stand as their own glass bubble. */
+/* OPENED MENU (all devices): no glass panel behind the items. Each link stands
+   as its own glass bubble, right-aligned under the "x" button. */
+.mobile-menu a {
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.mobile-menu {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* The panel is invisible now: only the bubbles catch clicks */
+.mobile-menu.is-open {
+  pointer-events: none;
+}
+
+.mobile-menu.is-open a {
+  pointer-events: auto;
+}
+
+.mobile-menu nav {
+  align-items: flex-end;
+}
+
+/* DESKTOP (mouse/trackpad only, so tablets keep the glass bar): no outer glass
+   container. Logo and menu links each stand as their own glass bubble. */
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
-  .nav a,
-  .mobile-menu a {
+  .nav a {
     border: var(--glass-border);
     box-shadow: var(--glass-shadow);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
-  }
-
-  .mobile-menu {
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  /* The panel is invisible now: only the bubbles catch clicks */
-  .mobile-menu.is-open {
-    pointer-events: none;
-  }
-
-  .mobile-menu.is-open a {
-    pointer-events: auto;
-  }
-
-  .mobile-menu nav {
-    align-items: flex-end;
   }
 }
 
