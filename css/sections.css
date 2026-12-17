@@ -2166,18 +2166,25 @@ body.legal-page .site-header {
   }
 }
 
-.gear-back {
-  display: inline-block;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--line);
-}
-
-.gear-back:hover { color: var(--lime); }
-
-/* Long list titles ("Accessories") must fit a 375 px screen */
+/* List title: lime, smaller than the legal-page titles */
 body.legal-page .gear-title {
   max-width: none;
-  font-size: clamp(2.9rem, 12vw, 12rem);
+  color: var(--lime);
+  font-size: clamp(2.4rem, 9vw, 6rem);
+  line-height: .86;
+}
+
+.gear-eyebrow { color: var(--white); }
+
+/* Bigger logo on gear pages (desktop/tablet) */
+@media (min-width: 769px) {
+  body.legal-page .gear-page-logo .logo {
+    width: clamp(240px, 22vw, 340px);
+  }
+
+  body.legal-page.gear-page .legal {
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(170px, 15vw, 210px));
+  }
 }
 
 /* Gear pages use the full width on tablet/desktop: the list becomes a grid of cards */
