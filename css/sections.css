@@ -2314,6 +2314,7 @@ body.legal-page.gear-page .legal {
       "name"
       "note"
       "shop";
+    align-content: start;
     padding-top: 24px;
   }
 
