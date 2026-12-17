@@ -2025,3 +2025,216 @@ body.legal-page .legal-title {
 body.legal-page .site-header {
   position: absolute;
 }
+
+/* GEAR PAGE (/gear – link target for Instagram DMs, noindex) */
+
+.gear-intro {
+  max-width: 560px;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: clamp(var(--fs-md), 1.6vw, var(--fs-xl));
+  line-height: 1.4;
+}
+
+.gear-list {
+  max-width: 860px;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.gear-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.gear-item {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) auto;
+  grid-template-areas:
+    "index brand shop"
+    "index name  shop"
+    "index note  shop";
+  column-gap: 14px;
+  align-items: baseline;
+  padding: 18px 0;
+  transition: color .2s ease;
+}
+
+.gear-index { grid-area: index; }
+.gear-brand { grid-area: brand; }
+
+.gear-name {
+  grid-area: name;
+  margin-top: 8px;
+  font-size: clamp(22px, 3.4vw, 36px);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.gear-note {
+  grid-area: note;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+
+.gear-shop {
+  grid-area: shop;
+  align-self: center;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.gear-item:hover .gear-name,
+.gear-item:hover .gear-shop,
+.gear-item:focus-visible .gear-shop {
+  color: var(--lime);
+}
+
+.gear-disclaimer {
+  max-width: 560px;
+  margin-top: 24px;
+}
+
+.gear-cta {
+  max-width: 560px;
+  margin-top: 64px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.legal .gear-cta-title {
+  max-width: none;
+  margin-top: 0;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.gear-cta-copy {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: clamp(var(--fs-md), 1.4vw, var(--fs-lg));
+  line-height: 1.5;
+}
+
+.gear-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.gear-cta .cta {
+  min-height: 44px;
+}
+
+.gear-home {
+  margin-top: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gear-home:hover { color: var(--lime); }
+
+.gear-signoff {
+  margin-top: 32px;
+  color: var(--lime);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .gear-item {
+    grid-template-columns: 2.2em minmax(0, 1fr);
+    grid-template-areas:
+      "index brand"
+      "index name"
+      "index note"
+      "index shop";
+    column-gap: 10px;
+  }
+
+  .gear-shop {
+    align-self: start;
+    margin-top: 10px;
+  }
+}
+
+/* List title: lime, smaller than the legal-page titles */
+body.legal-page .gear-title {
+  max-width: none;
+  color: var(--lime);
+  font-size: clamp(2.4rem, 9vw, 6rem);
+  line-height: .86;
+}
+
+.gear-eyebrow { color: var(--white); }
+
+/* Gear pages: tighter gap between logo and eyebrow */
+body.legal-page.gear-page .legal {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 96px);
+}
+
+/* Bigger logo on gear pages (desktop/tablet) */
+@media (min-width: 769px) {
+  body.legal-page .gear-page-logo .logo {
+    width: clamp(240px, 22vw, 340px);
+  }
+
+  body.legal-page.gear-page .legal {
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(120px, 9.5vw, 145px));
+  }
+}
+
+/* Gear pages use the full width on tablet/desktop: the list becomes a grid of cards */
+.gear .legal-inner {
+  width: 100%;
+}
+
+@media (min-width: 769px) {
+  .gear-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: clamp(24px, 3vw, 48px);
+    max-width: none;
+    border-top: 0;
+  }
+
+  .gear-list li {
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .gear-item {
+    grid-template-columns: 2.6em minmax(0, 1fr);
+    grid-template-areas:
+      "index brand"
+      "index name"
+      "index note"
+      "index shop";
+    height: 100%;
+    padding: 22px 0 34px;
+  }
+
+  .gear-shop {
+    align-self: start;
+    margin-top: 14px;
+  }
+
+  .gear-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 5vw, 96px);
+    align-items: end;
+    max-width: none;
+  }
+
+  .gear-cta-title { grid-row: span 3; }
+  .gear-cta-copy { margin-top: 0; }
+}
