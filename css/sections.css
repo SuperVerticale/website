@@ -2165,3 +2165,64 @@ body.legal-page .site-header {
     margin-top: 10px;
   }
 }
+
+.gear-back {
+  display: inline-block;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gear-back:hover { color: var(--lime); }
+
+/* Long list titles ("Accessories") must fit a 375 px screen */
+body.legal-page .gear-title {
+  max-width: none;
+  font-size: clamp(2.9rem, 12vw, 12rem);
+}
+
+/* Gear pages use the full width on tablet/desktop: the list becomes a grid of cards */
+.gear .legal-inner {
+  width: 100%;
+}
+
+@media (min-width: 769px) {
+  .gear-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: clamp(24px, 3vw, 48px);
+    max-width: none;
+    border-top: 0;
+  }
+
+  .gear-list li {
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .gear-item {
+    grid-template-columns: 2.6em minmax(0, 1fr);
+    grid-template-areas:
+      "index brand"
+      "index name"
+      "index note"
+      "index shop";
+    height: 100%;
+    padding: 22px 0 34px;
+  }
+
+  .gear-shop {
+    align-self: start;
+    margin-top: 14px;
+  }
+
+  .gear-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 5vw, 96px);
+    align-items: end;
+    max-width: none;
+  }
+
+  .gear-cta-title { grid-row: span 3; }
+  .gear-cta-copy { margin-top: 0; }
+}
