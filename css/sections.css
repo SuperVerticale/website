@@ -2238,3 +2238,85 @@ body.legal-page.gear-page .legal {
   .gear-cta-title { grid-row: span 3; }
   .gear-cta-copy { margin-top: 0; }
 }
+
+/* GEAR IMAGES: list with a photo per item (.gear-list--media). Without a photo the square shows the item number. */
+
+.gear-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: rgba(245,245,245,.05);
+  border: 1px solid var(--line);
+}
+
+.gear-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.gear-media .gear-index {
+  grid-area: auto;
+  font-size: var(--fs-sm);
+}
+
+.gear-media img + .gear-index,
+.gear-media:has(img) .gear-index {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  z-index: 1;
+  font-size: var(--fs-2xs);
+  color: var(--white);
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+
+.gear-item:hover .gear-media img { transform: scale(1.04); }
+
+.gear-list--media .gear-item {
+  grid-template-columns: clamp(88px, 22vw, 160px) minmax(0, 1fr);
+  grid-template-areas:
+    "media brand"
+    "media name"
+    "media note"
+    "media shop";
+  column-gap: clamp(14px, 3vw, 28px);
+  align-items: start;
+}
+
+.gear-list--media .gear-media { grid-area: media; }
+.gear-list--media .gear-shop { align-self: start; margin-top: 12px; }
+.gear-list--media .gear-brand { padding-top: 4px; }
+
+@media (max-width: 480px) {
+  .gear-list--media .gear-item {
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-areas:
+      "media brand"
+      "media name"
+      "media note"
+      "media shop";
+    column-gap: 14px;
+  }
+}
+
+@media (min-width: 769px) {
+  .gear-list--media .gear-item {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "media"
+      "brand"
+      "name"
+      "note"
+      "shop";
+    padding-top: 24px;
+  }
+
+  .gear-list--media .gear-media { margin-bottom: 18px; }
+  .gear-list--media .gear-brand { padding-top: 0; }
+}
