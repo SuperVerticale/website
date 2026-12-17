@@ -2176,6 +2176,11 @@ body.legal-page .gear-title {
 
 .gear-eyebrow { color: var(--white); }
 
+/* Gear pages: tighter gap between logo and eyebrow */
+body.legal-page.gear-page .legal {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 96px);
+}
+
 /* Bigger logo on gear pages (desktop/tablet) */
 @media (min-width: 769px) {
   body.legal-page .gear-page-logo .logo {
@@ -2183,7 +2188,7 @@ body.legal-page .gear-title {
   }
 
   body.legal-page.gear-page .legal {
-    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(170px, 15vw, 210px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(120px, 9.5vw, 145px));
   }
 }
 
