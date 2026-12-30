@@ -15,6 +15,8 @@ Static website for **superverticale.com** (trail running event "Super Verticale"
 | `dashboard.html` | Password-gated (hash in the file) |
 | `js/route-chart.js`, `assets/route/` | Interactive route + elevation profile (workflow: `ROUTE_WORKFLOW.md`) |
 | `js/altimeter.js` | Scroll altimeter at the right edge (`.altimeter` in `index.html`): fills while scrolling, counts up to `data-total` (1074 m). Easter egg at the page end: summit flag with the visitor’s scroll time (shows once, 4 s) |
+| `js/tickets.js` | Loaded on every page with a ticket link: hands the visitor’s source (`?from=ig-bio`) on to Luma as `utm_source` and reports ticket clicks to `/go/ticket`. `/go/*` and `/run/*` belong to the Worker `sv-links` (repo `insights`, folder `links/`), not to this repo |
+| `404.html` | “Off course” page; also sends `/go/…` and `/run/…` on to their target if the link Worker is down |
 | `legal-notice.html` | Legal notice |
 
 ## Old versions
